@@ -32,8 +32,11 @@
   const qs = L.questions;
   function optHTML(o) {
     if (o.arrow) return ARROW[o.arrow] + (o.label ? `<span>${esc(o.label)}</span>` : '');
-    if (o.glyph) return `<span class="ar" style="${o.rot ? `transform:rotate(${o.rot}deg)` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
-    return `<span style="font-size:44px">${esc(o.label)}</span>`;
+    if (o.glyph) {
+      const tf = [o.rot ? `rotate(${+o.rot}deg)` : '', o.flip ? 'scaleX(-1)' : ''].join(' ').trim();
+      return `<span class="ar" style="${tf ? `transform:${tf}` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
+    }
+    return `<span style="font-size:${o.small ? 30 : 44}px">${esc(o.label)}</span>`;
   }
   function show() {
     const q = qs[qi]; firstTry = true;
