@@ -5,6 +5,10 @@
     down: '<svg viewBox="0 0 100 100"><path d="M50 8v70M26 56l24 26 24-26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     up: '<svg viewBox="0 0 100 100"><path d="M50 92V22M26 44l24-26 24 26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     left: '<svg viewBox="0 0 100 100"><path d="M92 50H22M44 26 18 50l26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    wave: '<svg viewBox="0 0 100 100"><path d="M6 50c11-22 21-22 22 0s11 22 22 0 11-22 22 0 11 22 22 0" fill="none" stroke="#0c4e3c" stroke-width="7" stroke-linecap="round"/></svg>',
+    zig: '<svg viewBox="0 0 100 100"><path d="M6 62 22 34 38 62 54 34 70 62 86 34 94 48" fill="none" stroke="#0c4e3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    loop: '<svg viewBox="0 0 100 100"><path d="M6 60c10 0 14-24 4-24s-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24" fill="none" stroke="#0c4e3c" stroke-width="6" stroke-linecap="round"/></svg>',
+    line: '<svg viewBox="0 0 100 100"><path d="M8 50h84" fill="none" stroke="#0c4e3c" stroke-width="8" stroke-linecap="round"/></svg>',
     right: '<svg viewBox="0 0 100 100"><path d="M8 50h70M56 26l26 24-26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,6 +36,7 @@
   const qs = L.questions;
   function optHTML(o) {
     if (o.arrow) return ARROW[o.arrow] + (o.label ? `<span>${esc(o.label)}</span>` : '');
+    if (o.color) return `<span style="width:84px;height:84px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#ccc'};border:4px solid #fff;box-shadow:0 2px 6px #0003"></span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
     if (o.glyph) {
       const tf = [o.rot ? `rotate(${+o.rot}deg)` : '', o.flip ? 'scaleX(-1)' : ''].join(' ').trim();
       return `<span class="ar" style="${tf ? `transform:${tf}` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
