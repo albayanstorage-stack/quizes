@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আলিফ: কিডস ১, অধ্যায় ২</title>
+<meta name="claude:search" content="A children's Arabic alphabet lesson page for the letter Alif: a tutorial video followed by a five-question tap quiz with spoken Bangla prompts, stars and cheerful feedback. Green, gold and sunny yellow, like a kids' workbook. Also called a lesson quiz or QR lesson page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+<header>
+  <span class="book">কায়েদাতুল বায়ান • কিডস ১</span>
+  <h1><span>অধ্যায় ২: আলিফ</span><span class="ar">ا</span></h1>
+</header>
+<main>
+  <div class="video" id="video"></div>
+  <button class="start" id="go">▶ কুইজ শুরু করো</button>
+  <p class="note">ভিডিও দেখা শেষ হলে কুইজ দাও। প্রতিটি সঠিক উত্তরে একটা তারা ★</p>
+  <section id="quiz">
+    <div class="top"><span class="stars" id="stars"></span><span class="count" id="count"></span></div>
+    <div class="q" id="q"></div>
+    <div class="pic" id="pic"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="next" id="next">পরের প্রশ্ন ➜</button>
+  </section>
+</main>
+<footer>আল বায়ান পাবলিকেশন্স • সংকলক: সাঈদ বিন নূরুজ্জামান মাদানী</footer>
+<script>
+window.LESSON = {
+  youtube: '',            // YouTube video id, filled in after upload
+  video: 'video.mp4',     // local file used until then
+  shared: '../../assets/a/',
+  intro: 'a/intro.mp3', introMs: 3300,
+  questions: [
+    { text: 'আলিফ কোনটা? আলিফের ওপর ট্যাপ করো।', audio: 'a/q1.mp3',
+      options: [{ glyph: 'ا', correct: true }, { glyph: 'ب' }, { glyph: 'ت' }] },
+    { text: 'আলিফ লিখতে হয় কোন দিকে?', audio: 'a/q2.mp3',
+      options: [{ arrow: 'down', label: 'ওপর থেকে নিচে', correct: true }, { arrow: 'up', label: 'নিচ থেকে ওপরে' }] },
+    { text: 'আরবি লেখা শুরু হয় কোন দিক থেকে?', audio: 'a/q3.mp3',
+      options: [{ arrow: 'left', label: 'ডান দিক থেকে', correct: true }, { arrow: 'right', label: 'বাম দিক থেকে' }] },
+    { text: 'কোন আলিফটা ঠিকভাবে দাঁড়িয়ে আছে?', audio: 'a/q4.mp3',
+      options: [{ glyph: 'ا', correct: true }, { glyph: 'ا', rot: 90 }] },
+    { text: 'এখানে কয়টা আলিফ আছে? গুনে দেখো।', audio: 'a/q5.mp3', pic: ['ا', 'ب', 'ا', 'ت', 'ا'],
+      options: [{ label: '২' }, { label: '৩', correct: true }, { label: '৪' }] }
+  ]
+};
+{
+  const L = window.LESSON, v = document.getElementById('video');
+  v.innerHTML = L.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
+    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
+}
+</script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

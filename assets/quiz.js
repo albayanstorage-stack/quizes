@@ -1,0 +1,81 @@
+// Qayedatul Bayan lesson quiz engine. Each lesson page defines window.LESSON before loading this file.
+{
+  const L = window.LESSON, $ = s => document.querySelector(s);
+  const ARROW = {
+    down: '<svg viewBox="0 0 100 100"><path d="M50 8v70M26 56l24 26 24-26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    up: '<svg viewBox="0 0 100 100"><path d="M50 92V22M26 44l24-26 24 26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    left: '<svg viewBox="0 0 100 100"><path d="M92 50H22M44 26 18 50l26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    right: '<svg viewBox="0 0 100 100"><path d="M8 50h70M56 26l26 24-26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let ac;
+  function tone(kind) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime, notes = kind === 'ok' ? [1318, 1976] : kind === 'end' ? [1047, 1318, 1568, 2093] : [330];
+      notes.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = kind === 'no' ? 'triangle' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t + i * .12); g.gain.linearRampToValueAtTime(.18, t + i * .12 + .01);
+        g.gain.exponentialRampToValueAtTime(.001, t + i * .12 + (kind === 'no' ? .25 : .6));
+        o.connect(g).connect(ac.destination); o.start(t + i * .12); o.stop(t + i * .12 + .7);
+      });
+    } catch (e) {}
+  }
+  let player = new Audio();
+  function say(src, delay = 0) {
+    if (!src) return;
+    setTimeout(() => { try { player.pause(); player = new Audio(src); player.play().catch(() => {}); } catch (e) {} }, delay);
+  }
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let qi = 0, stars = 0, firstTry = true;
+  const qs = L.questions;
+  function optHTML(o) {
+    if (o.arrow) return ARROW[o.arrow] + (o.label ? `<span>${esc(o.label)}</span>` : '');
+    if (o.glyph) return `<span class="ar" style="${o.rot ? `transform:rotate(${o.rot}deg)` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
+    return `<span style="font-size:44px">${esc(o.label)}</span>`;
+  }
+  function show() {
+    const q = qs[qi]; firstTry = true;
+    $('#count').textContent = `${qi + 1} / ${qs.length}`;
+    $('#stars').innerHTML = qs.map((_, i) => i < stars ? '<b>★</b>' : '★').join('');
+    $('#q').innerHTML = `${esc(q.text)} <button class="hear" aria-label="আবার শোনো">🔊</button>`;
+    $('#q .hear').onclick = () => say(q.audio);
+    $('#pic').innerHTML = q.pic ? q.pic.map(g => `<span class="ar">${esc(g)}</span>`).join('') : '';
+    $('#pic').style.display = q.pic ? 'flex' : 'none';
+    $('#opts').innerHTML = shuffle(q.options).map(o => `<button class="opt" data-ok="${o.correct ? 1 : 0}">${optHTML(o)}</button>`).join('');
+    $('#fb').textContent = ''; $('#fb').className = 'fb'; $('#next').style.display = 'none';
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(b));
+    say(q.audio, 150);
+  }
+  function pick(b) {
+    if (b.dataset.ok === '1') {
+      b.classList.add('right'); tone('ok');
+      document.querySelectorAll('.opt').forEach(x => x.disabled = true);
+      if (firstTry) stars++;
+      $('#stars').innerHTML = qs.map((_, i) => i < stars ? '<b>★</b>' : '★').join('');
+      const k = qi % 2; $('#fb').textContent = k ? 'শাবাশ! খুব সুন্দর!' : 'মাশাআল্লাহ! একদম ঠিক!'; $('#fb').className = 'fb ok';
+      say(L.shared + (k ? 'ok2.mp3' : 'ok1.mp3'), 350);
+      $('#next').style.display = 'block';
+    } else {
+      firstTry = false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); tone('no');
+      $('#fb').textContent = 'হয়নি, আবার চেষ্টা করো।'; $('#fb').className = 'fb no';
+      say(L.shared + 'no.mp3', 250);
+    }
+  }
+  $('#next').onclick = () => { qi++; qi < qs.length ? show() : finish(); };
+  function finish() {
+    tone('end'); say(L.shared + 'end.mp3', 500);
+    $('#quiz').innerHTML = `<div class="done"><div class="st">${'★'.repeat(stars)}<span style="color:#ddd">${'★'.repeat(qs.length - stars)}</span></div>
+      <p class="big">মাশাআল্লাহ!</p><p style="font-size:22px;margin:4px 0">তুমি ${qs.length}টার মধ্যে ${stars}টা তারা পেয়েছো</p>
+      <p style="font-size:20px;margin:0;color:#14765c">বারাকাল্লাহু ফীকুম</p>
+      <button class="start" id="again" style="margin-top:16px">আবার খেলো</button></div>`;
+    $('#again').onclick = () => location.reload();
+  }
+  $('#go').onclick = () => {
+    $('#quiz').style.display = 'block'; $('#go').style.display = 'none'; $('.note').style.display = 'none';
+    tone('ok'); say(L.intro, 300);
+    setTimeout(show, L.introMs || 2600);
+    $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
