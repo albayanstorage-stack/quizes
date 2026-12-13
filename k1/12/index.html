@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>যা: কিডস ১, অধ্যায় ১২</title>
+<meta name="claude:search" content="A children's Arabic alphabet lesson page for an Arabic letter (ز): a tutorial video followed by a five-question tap quiz with spoken Bangla prompts, stars and cheerful feedback. Green, gold and sunny yellow, like a kids' workbook. Also called a lesson quiz or QR lesson page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/quiz.css">
+</head>
+<body>
+<header>
+  <a class="book" href="../" style="text-decoration:none">← কিডস ১: সব লেসন</a>
+  <h1><span>অধ্যায় ১২: যা</span><span class="ar">ز</span></h1>
+</header>
+<main>
+  <div class="video" id="video"></div>
+  <button class="start" id="go">▶ কুইজ শুরু করো</button>
+  <p class="note">ভিডিও দেখা শেষ হলে কুইজ দাও। প্রতিটি সঠিক উত্তরে একটা তারা ★</p>
+  <section id="quiz">
+    <div class="top"><span class="stars" id="stars"></span><span class="count" id="count"></span></div>
+    <div class="q" id="q"></div>
+    <div class="pic" id="pic"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="next" id="next">পরের প্রশ্ন ➜</button>
+  </section>
+</main>
+<footer>আল বায়ান পাবলিকেশন্স • সংকলক: সাঈদ বিন নূরুজ্জামান মাদানী</footer>
+<script>
+window.LESSON = {
+ "youtube": "",
+ "video": "video.mp4",
+ "shared": "../../assets/a/",
+ "intro": "a/intro.mp3",
+ "introMs": 3300,
+ "questions": [
+  {
+   "text": "যা কোনটা? যা-এর ওপর ট্যাপ করো।",
+   "options": [
+    {
+     "glyph": "ز",
+     "correct": true
+    },
+    {
+     "glyph": "ر"
+    },
+    {
+     "glyph": "ذ"
+    }
+   ],
+   "audio": "a/q1.mp3"
+  },
+  {
+   "text": "যা-এর কয়টা নুকতা?",
+   "options": [
+    {
+     "label": "১",
+     "correct": true
+    },
+    {
+     "label": "২",
+     "correct": false
+    },
+    {
+     "label": "৩",
+     "correct": false
+    }
+   ],
+   "audio": "a/q2.mp3"
+  },
+  {
+   "text": "যা-এর নুকতা কোথায়?",
+   "options": [
+    {
+     "label": "ওপরে",
+     "small": true,
+     "correct": true
+    },
+    {
+     "label": "নিচে",
+     "small": true,
+     "correct": false
+    }
+   ],
+   "audio": "a/q3.mp3"
+  },
+  {
+   "text": "কোন যা হরফটা ঠিকভাবে লেখা?",
+   "options": [
+    {
+     "glyph": "ز",
+     "correct": true
+    },
+    {
+     "glyph": "ز",
+     "rot": 90
+    },
+    {
+     "glyph": "ز",
+     "rot": -90
+    }
+   ],
+   "audio": "a/q4.mp3"
+  },
+  {
+   "text": "এখানে কয়টা যা আছে? গুনে দেখো।",
+   "pic": [
+    "ذ",
+    "ز",
+    "ز",
+    "ز",
+    "ن"
+   ],
+   "options": [
+    {
+     "label": "২",
+     "correct": false
+    },
+    {
+     "label": "৩",
+     "correct": true
+    },
+    {
+     "label": "৪",
+     "correct": false
+    }
+   ],
+   "audio": "a/q5.mp3"
+  }
+ ]
+};
+{
+  const L = window.LESSON, v = document.getElementById('video');
+  v.innerHTML = L.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
+    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
+}
+</script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>
