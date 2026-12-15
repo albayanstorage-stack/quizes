@@ -215,8 +215,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 26px
 
 <section class="card done" id="done" hidden tabindex="-1">
   <div class="tick">✓</div>
-  <h2>জাযাকাল্লাহু খাইরান!</h2>
-  <p style="margin:6px 0 0">আপনার প্রি-অর্ডার সফলভাবে জমা হয়েছে।</p>
+  <h2 id="doneH">জাযাকাল্লাহু খাইরান!</h2>
+  <p style="margin:6px 0 0" id="doneP">আপনার প্রি-অর্ডার সফলভাবে জমা হয়েছে।</p>
   <span class="oid">অর্ডার নং: <span id="oid"></span></span>
   <div class="rec" id="rec"></div>
   <p class="help" style="justify-content:center">পেমেন্ট মিলিয়ে আমরা খুব শীঘ্রই ফোন করব। প্রয়োজনে 01733-235384 নম্বরে যোগাযোগ করুন।</p>
@@ -376,6 +376,13 @@ form.addEventListener('submit', async e => {
   $('#oid').textContent = oid;
   const msg = `আসসালামু আলাইকুম। আমি কায়েদাতুল বায়ান সিরিজ প্রি-অর্ডার করেছি।\nঅর্ডার নং: ${oid}\n${inst ? 'প্রতিষ্ঠান: ' + data.institution + '\n' : ''}নাম: ${data.name}\nমোবাইল: ${phone}\nবই: ${items}\nমোট: ${c.total} টাকা (${c.pct}% ছাড়)\nপেমেন্ট: ${data.payment}, TrxID: ${data.trx}`;
   $('#wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  if (!ORDER_ENDPOINT) {
+    // No sheet connected yet: the order is sent to us on WhatsApp instead.
+    $('#doneH').textContent = 'আর একটি ধাপ বাকি!';
+    $('#doneP').textContent = 'WhatsApp-এ আপনার অর্ডারের বার্তাটি খুলেছে। সেটি Send করলেই অর্ডার সম্পন্ন হবে। না খুললে নিচের সবুজ বাটনে চাপুন।';
+    $('#wa').textContent = '💬 WhatsApp-এ অর্ডার পাঠান';
+    window.open($('#wa').href, '_blank');
+  }
   form.hidden = true; $('#sticky').classList.remove('show');
   const done = $('#done'); done.hidden = false; done.scrollIntoView({behavior: 'smooth', block: 'start'}); done.focus({preventScroll: true});
 });
