@@ -43,6 +43,12 @@ s{color:var(--muted)}
 .ok{text-align:center}
 .ok .big{font-size:30px;font-weight:800;color:var(--green)}
 .wa{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:99px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none}
+.pay{background:var(--tint);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
+.pay h3{margin:0 0 6px;color:var(--green);font-size:19px}
+.acc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.acc b{font-size:18px;letter-spacing:.5px}
+.acc small{display:block;color:var(--muted)}
+.copy{border:0;background:var(--green);color:#fff;border-radius:99px;padding:6px 14px;font:700 15px 'Baloo Da 2',sans-serif;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -84,7 +90,17 @@ s{color:var(--muted)}
 <div><span>ছাড় (<span id="sPct">২০</span>%)</span><span id="sOff">০/-</span></div>
 <div class="tot"><span>পরিশোধযোগ্য</span><span id="sTot">০/-</span></div>
 </div>
-<p class="small">ডেলিভারি চার্জ (যদি থাকে) আলাদা। অর্ডার জমা হলে আমরা ফোন করে কনফার্ম করব এবং মূল্য পরিশোধ ও ডেলিভারির বিস্তারিত জানাব।</p>
+<p class="small">ডেলিভারি চার্জ (যদি থাকে) আলাদা। অর্ডার জমা হলে আমরা ফোন করে কনফার্ম করব।</p>
+
+<div class="pay" id="payBox">
+<h3>💳 মূল্য পরিশোধ</h3>
+<div class="small" style="margin:0">নিচের যেকোনো মাধ্যমে <b>পরিশোধযোগ্য</b> টাকা পাঠিয়ে ট্রানজেকশন আইডি লিখুন। এখন পাঠাতে না পারলে "পরে পাঠাব" বেছে নিন, আমরা ফোন করব।</div>
+<div class="acc"><div><small>বিকাশ (পার্সোনাল, সেন্ড মানি)</small><b>01727723883</b></div><button type="button" class="copy" data-copy="01727723883">কপি</button></div>
+<div class="acc"><div><small>ইসলামী ব্যাংক (IBBL), জিন্দাবাজার শাখা, সিলেট<br>হিসাবের নাম: Saidul Hasan</small><b>20503090200199202</b></div><button type="button" class="copy" data-copy="20503090200199202">কপি</button></div>
+<label class="f">কীভাবে পরিশোধ করবেন?
+<select name="payment"><option>বিকাশ</option><option>ইসলামী ব্যাংক</option><option>পরে পাঠাব</option></select></label>
+<label class="f" id="trxWrap">ট্রানজেকশন আইডি / রেফারেন্স (ঐচ্ছিক)<input name="trx" autocomplete="off" placeholder="যেমন: 8N7A6B5C4D"></label>
+</div>
 
 <label class="f">কিছু বলার থাকলে (ঐচ্ছিক)<textarea name="note" rows="2"></textarea></label>
 <div class="err" id="err" role="alert"></div>
@@ -167,6 +183,12 @@ form.addEventListener('change', e => {
   $('#instWrap').hidden = !inst;
   $('#nameLbl').textContent = inst ? 'দায়িত্বশীলের নাম' : 'আপনার নাম';
 });
+document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'কপি হয়েছে ✓'; }
+  catch (x) { b.textContent = b.dataset.copy; }
+  setTimeout(() => b.textContent = 'কপি', 2000);
+});
+form.elements.payment.onchange = () => { $('#trxWrap').hidden = form.elements.payment.value === 'পরে পাঠাব'; };
 render();
 
 form.addEventListener('submit', async e => {
@@ -184,6 +206,7 @@ form.addEventListener('submit', async e => {
   const data = {
     type: v('type'), institution: inst ? v('institution') : '', name: v('name'), phone,
     address: v('address'), delivery: v('delivery'), note: v('note'),
+    payment: v('payment'), trx: v('payment') === 'পরে পাঠাব' ? '' : v('trx'),
     k1: qty('k1'), k2: qty('k2'), k3: qty('k3'), k4: qty('k4'), tj: qty('tj'),
     copies: c.copies, discount: c.pct + '%', full: c.full, total: c.total, items,
   };
@@ -194,7 +217,7 @@ form.addEventListener('submit', async e => {
     go.disabled = false; go.textContent = 'অর্ডার করুন';
     err.textContent = 'ইন্টারনেট সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা 01733-235384 নম্বরে কল করুন।'; return;
   }
-  const msg = `আসসালামু আলাইকুম। আমি প্রি-অর্ডার করেছি।\n${inst ? 'প্রতিষ্ঠান: ' + data.institution + '\n' : ''}নাম: ${data.name}\nমোবাইল: ${phone}\nবই: ${items}\nমোট: ${c.total}/- (${c.pct}% ছাড়)`;
+  const msg = `আসসালামু আলাইকুম। আমি প্রি-অর্ডার করেছি।\n${inst ? 'প্রতিষ্ঠান: ' + data.institution + '\n' : ''}নাম: ${data.name}\nমোবাইল: ${phone}\nবই: ${items}\nমোট: ${c.total}/- (${c.pct}% ছাড়)\nপেমেন্ট: ${data.payment}${data.trx ? ' (TrxID: ' + data.trx + ')' : ''}`;
   $('#summary').textContent = `${items} · মোট ${tk(c.total)} (${bn(c.pct)}% ছাড়)`;
   $('#wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   form.hidden = true; $('#done').hidden = false; $('#done').scrollIntoView({behavior: 'smooth'});
