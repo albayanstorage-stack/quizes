@@ -2,14 +2,14 @@
 {
   const L = window.LESSON, $ = s => document.querySelector(s);
   const ARROW = {
-    down: '<svg viewBox="0 0 100 100"><path d="M50 8v70M26 56l24 26 24-26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    up: '<svg viewBox="0 0 100 100"><path d="M50 92V22M26 44l24-26 24 26" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    left: '<svg viewBox="0 0 100 100"><path d="M92 50H22M44 26 18 50l26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    wave: '<svg viewBox="0 0 100 100"><path d="M6 50c11-22 21-22 22 0s11 22 22 0 11-22 22 0 11 22 22 0" fill="none" stroke="#0c4e3c" stroke-width="7" stroke-linecap="round"/></svg>',
-    zig: '<svg viewBox="0 0 100 100"><path d="M6 62 22 34 38 62 54 34 70 62 86 34 94 48" fill="none" stroke="#0c4e3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    loop: '<svg viewBox="0 0 100 100"><path d="M6 60c10 0 14-24 4-24s-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24" fill="none" stroke="#0c4e3c" stroke-width="6" stroke-linecap="round"/></svg>',
-    line: '<svg viewBox="0 0 100 100"><path d="M8 50h84" fill="none" stroke="#0c4e3c" stroke-width="8" stroke-linecap="round"/></svg>',
-    right: '<svg viewBox="0 0 100 100"><path d="M8 50h70M56 26l26 24-26 24" fill="none" stroke="#0c4e3c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    down: '<svg viewBox="0 0 100 100"><path d="M50 8v70M26 56l24 26 24-26" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    up: '<svg viewBox="0 0 100 100"><path d="M50 92V22M26 44l24-26 24 26" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    left: '<svg viewBox="0 0 100 100"><path d="M92 50H22M44 26 18 50l26 24" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    wave: '<svg viewBox="0 0 100 100"><path d="M6 50c11-22 21-22 22 0s11 22 22 0 11-22 22 0 11 22 22 0" fill="none" stroke="#991b1b" stroke-width="7" stroke-linecap="round"/></svg>',
+    zig: '<svg viewBox="0 0 100 100"><path d="M6 62 22 34 38 62 54 34 70 62 86 34 94 48" fill="none" stroke="#991b1b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    loop: '<svg viewBox="0 0 100 100"><path d="M6 60c10 0 14-24 4-24s-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24 18-24 8-24-6 24 8 24" fill="none" stroke="#991b1b" stroke-width="6" stroke-linecap="round"/></svg>',
+    line: '<svg viewBox="0 0 100 100"><path d="M8 50h84" fill="none" stroke="#991b1b" stroke-width="8" stroke-linecap="round"/></svg>',
+    right: '<svg viewBox="0 0 100 100"><path d="M8 50h70M56 26l26 24-26 24" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let ac;
@@ -76,7 +76,7 @@
     tone('end'); say(L.shared + 'end.mp3', 500);
     $('#quiz').innerHTML = `<div class="done"><div class="st">${'★'.repeat(stars)}<span style="color:#ddd">${'★'.repeat(qs.length - stars)}</span></div>
       <p class="big">মাশাআল্লাহ!</p><p style="font-size:22px;margin:4px 0">তুমি ${qs.length}টার মধ্যে ${stars}টা তারা পেয়েছো</p>
-      <p style="font-size:20px;margin:0;color:#14765c">বারাকাল্লাহু ফীকুম</p>
+      <p style="font-size:20px;margin:0;color:#b91c1c">বারাকাল্লাহু ফীকুম</p>
       <button class="start" id="again" style="margin-top:16px">আবার খেলো</button></div>`;
     $('#again').onclick = () => location.reload();
   }
