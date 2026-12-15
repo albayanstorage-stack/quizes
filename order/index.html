@@ -75,7 +75,7 @@ s{color:var(--muted)}
 
 <h2 style="margin-top:18px">কোন বই কয়টি?</h2>
 <div id="qtys"></div>
-<button type="button" class="set" id="addSet">+ পুরো সেট যোগ করুন (কিডস ১-৪, একটি করে)</button>
+<button type="button" class="set" id="addSet">+ পুরো সেট যোগ করুন (৫টি বই, একটি করে)</button>
 
 <div class="tip" id="tip"></div>
 <div class="sum" aria-live="polite">
@@ -114,6 +114,7 @@ const BOOKS = [
   {id:'k2', name:'কায়েদাতুল বায়ান কিডস-২', full:210, d20:168, d30:147},
   {id:'k3', name:'কায়েদাতুল বায়ান কিডস-৩', full:190, d20:152, d30:133},
   {id:'k4', name:'কায়েদাতুল বায়ান কিডস-৪', full:175, d20:140, d30:123},
+  {id:'tj', name:'তাজভীদুল বায়ান', full:220, d20:176, d30:154},
 ];
 const BULK = 10;
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -183,7 +184,7 @@ form.addEventListener('submit', async e => {
   const data = {
     type: v('type'), institution: inst ? v('institution') : '', name: v('name'), phone,
     address: v('address'), delivery: v('delivery'), note: v('note'),
-    k1: qty('k1'), k2: qty('k2'), k3: qty('k3'), k4: qty('k4'),
+    k1: qty('k1'), k2: qty('k2'), k3: qty('k3'), k4: qty('k4'), tj: qty('tj'),
     copies: c.copies, discount: c.pct + '%', full: c.full, total: c.total, items,
   };
   const go = $('#go'); go.disabled = true; go.textContent = 'জমা হচ্ছে...';
