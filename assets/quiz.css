@@ -1,16 +1,17 @@
-:root{color-scheme:light;--green:#991b1b;--green2:#b91c1c;--maroon:#5b1015;--gold:#b91c1c;--cream:#f9fafb;--tint:#fef2f2;--line:#fecaca;--sun:#f59e0b;--orange:#b91c1c;--ink:#111827;--muted:#4b5563;--red:#dc2626}
+:root{color-scheme:light;--green:#b7202f;--green2:#b7202f;--maroon:#b7202f;--gold:#8e1622;--cream:#f7f7f7;--tint:#fdf1f2;--line:#f3cdd1;--sun:#f59e0b;--orange:#b7202f;--ink:#1a1a1a;--muted:#555;--red:#dc2626}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 'Baloo Da 2',system-ui,sans-serif;overflow-x:clip}
 .ar{font-family:'Amiri',serif;font-weight:700}
 header{background:var(--maroon);color:#fff;padding:14px 16px 18px;text-align:center;border-bottom:5px solid var(--gold)}
-header .book{display:inline-block;background:var(--tint);color:var(--green);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
+header:before{content:"";display:block;width:58px;height:58px;margin:0 auto 8px;border-radius:14px;background:#fff url(logo.png) center/44px no-repeat;box-shadow:0 3px 10px #0003}
+header .book{display:inline-block;background:#fff;color:var(--green);border-radius:99px;padding:0 14px;font-weight:700;font-size:15px}
 header h1{margin:6px 0 0;font-size:34px;line-height:1.1;font-weight:800;display:flex;justify-content:center;align-items:center;gap:14px}
-header h1 .ar{font-size:54px;color:#fca5a5;line-height:1}
+header h1 .ar{font-size:54px;color:#ffe1e4;line-height:1}
 main{max-width:760px;margin:0 auto;padding:16px}
 .video{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 6px 20px #0003}
 .video video,.video iframe{width:100%;height:100%;border:0;display:block}
-.start{display:block;width:100%;margin:18px 0 6px;padding:16px;border:0;border-radius:20px;background:var(--orange);color:#fff;font:800 28px 'Baloo Da 2',sans-serif;box-shadow:0 6px 0 #7f1d1d;cursor:pointer}
-.start:active{transform:translateY(4px);box-shadow:0 2px 0 #7f1d1d}
+.start{display:block;width:100%;margin:18px 0 6px;padding:16px;border:0;border-radius:20px;background:var(--orange);color:#fff;font:800 28px 'Baloo Da 2',sans-serif;box-shadow:0 6px 0 #8e1622;cursor:pointer}
+.start:active{transform:translateY(4px);box-shadow:0 2px 0 #8e1622}
 .note{text-align:center;color:var(--muted);font-size:15px;margin:4px 0 0}
 #quiz{display:none;background:#fff;border-radius:24px;padding:18px 14px 22px;margin-top:16px;box-shadow:0 6px 24px #0002;border:4px solid var(--line)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
