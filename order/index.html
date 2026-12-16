@@ -11,13 +11,14 @@
 <meta property="og:title" content="প্রি-অর্ডার চলছে: কায়েদাতুল বায়ান সিরিজ">
 <meta property="og:description" content="শায়েখ সাঈদ বিন নূরুজ্জামান মাদানীর গবেষণা ও সংকলনে। ২০% ছাড়, ১০+ কপিতে ৩০% ছাড়।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--maroon:#b7202f;--maroon2:#8e1622;--red:#b7202f;--red2:#9c1b28;--tint:#fdf1f2;--tint2:#fff7f8;--line:#f3cdd1;--ink:#1f2937;--muted:#6b7280;--soft:#f6f4f2;--ok:#15803d;--okbg:#ecfdf3;--gold:#d4a017;--err:#dc2626;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.6 'Hind Siliguri',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
-h1,h2,h3,.num,.btn,.total{font-family:'Baloo Da 2','Hind Siliguri',sans-serif}
+h1,h2,h3,.num,.btn,.total,.pub,.chips,.sticky b,.oid,.ph,.amt b{font-family:'Anek Bangla','Hind Siliguri',sans-serif;letter-spacing:-.005em}
+h1,h2{font-weight:800}
 a{color:var(--red2)}
 /* hero */
 .hero{background:radial-gradient(120% 90% at 50% 0%,#cf2a3c 0%,#b7202f 50%,#8e1622 100%);color:#fff;text-align:center;padding:26px 18px 54px;position:relative;overflow:hidden}
@@ -107,7 +108,7 @@ main{max-width:680px;margin:-34px auto 0;padding:0 14px;position:relative}
 .acc .no{font:700 19px 'Hind Siliguri',sans-serif;letter-spacing:.6px;color:var(--ink);word-break:break-all}
 .copy{flex:none;border:0;background:var(--red);color:#fff;border-radius:99px;padding:7px 14px;font:700 14px 'Hind Siliguri',sans-serif;cursor:pointer}
 .amt{margin-top:10px;font-size:15px}
-.amt b{font:800 20px 'Baloo Da 2',sans-serif;color:var(--red2)}
+.amt b{font:800 20px 'Anek Bangla',sans-serif;color:var(--red2)}
 .help{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:6px;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#c8283a,var(--red2));color:#fff;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #991b1b40}
 .btn:hover{filter:brightness(1.05)}
@@ -118,7 +119,7 @@ main{max-width:680px;margin:-34px auto 0;padding:0 14px;position:relative}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #eadede;box-shadow:0 -6px 20px #0000001a;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s}
 .sticky.show{transform:none}
 .sticky .t small{display:block;font-size:12.5px;color:var(--muted);line-height:1.2}
-.sticky .t b{font:800 22px 'Baloo Da 2',sans-serif;color:var(--maroon)}
+.sticky .t b{font:800 22px 'Anek Bangla',sans-serif;color:var(--maroon)}
 .sticky a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 18px;white-space:nowrap}
 /* success */
 .done{text-align:center}
@@ -131,111 +132,124 @@ main{max-width:680px;margin:-34px auto 0;padding:0 14px;position:relative}
 .rec div span:last-child{text-align:right;font-weight:600}
 .wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 22px;border-radius:99px;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}
 .contact{text-align:center;font-size:15px;line-height:1.9}
-.contact .ph{font:800 22px 'Baloo Da 2',sans-serif;color:var(--maroon);text-decoration:none}
+.contact .ph{font:800 22px 'Anek Bangla',sans-serif;color:var(--maroon);text-decoration:none}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 26px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lang{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;background:#ffffff26;border:1px solid #ffffff55;border-radius:99px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;color:#fff;font:700 13.5px 'Anek Bangla','Hind Siliguri',sans-serif;padding:5px 12px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red2)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.seg3 label{padding:10px 6px;font-size:14.5px}
+.seg .fee{display:inline-block;margin-top:3px;background:var(--tint);color:var(--red2);border-radius:99px;padding:0 9px;font-weight:700;font-size:13px}
+.seg label:has(input:checked) .fee{background:var(--red);color:#fff}
+@media(max-width:420px){.seg3{grid-template-columns:1fr}.seg3 label{flex-direction:row;justify-content:flex-start;gap:10px;text-align:left}.seg3 .fee{margin:0 0 0 auto}}
+html[lang=en] body{font-family:'Hind Siliguri',system-ui,sans-serif}
 </style>
 </head>
 <body>
 <header class="hero">
-  <img class="logo" src="../assets/logo.png" alt="আল বায়ান লোগো" width="60" height="60">
-  <span class="pub"><span class="live" aria-hidden="true"></span> আল বায়ান প্রকাশনা</span>
-  <h1>কায়েদাতুল বায়ান সিরিজ</h1>
-  <p class="sub">প্রি-অর্ডার চলছে</p>
-  <p class="by">শায়েখ সাঈদ বিন নূরুজ্জামান মাদানীর গবেষণা ও সংকলনে</p>
+  <div class="lang" role="group" aria-label="Language / ভাষা"><button type="button" data-lang="bn" aria-pressed="true">বাংলা</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+  <img class="logo" src="../assets/logo.png" alt="Al Bayan" width="60" height="60">
+  <span class="pub"><span class="live" aria-hidden="true"></span> <span data-i="pub">আল বায়ান প্রকাশনা</span></span>
+  <h1 data-i="h1">কায়েদাতুল বায়ান সিরিজ</h1>
+  <p class="sub" data-i="sub">প্রি-অর্ডার চলছে</p>
+  <p class="by" data-i="by">শায়েখ সাঈদ বিন নূরুজ্জামান মাদানীর গবেষণা ও সংকলনে</p>
   <div class="fan" aria-hidden="true"><img src="img/k1.jpg" alt=""><img src="img/k2.jpg" alt=""><img src="img/tj.jpg" alt=""><img src="img/k3.jpg" alt=""><img src="img/k4.jpg" alt=""></div>
-  <div class="chips"><span>📚 কিডস ১-৪ + তাজভীদুল বায়ান</span><span>🏷️ ২০% ছাড়</span><span>🎁 ১০+ কপিতে ৩০% ছাড়</span></div>
+  <div class="chips"><span data-i="c1">📚 কিডস ১-৪ + তাজভীদুল বায়ান</span><span data-i="c2">🏷️ ২০% ছাড়</span><span data-i="c3">🎁 ১০+ কপিতে ৩০% ছাড়</span></div>
 </header>
 
 <main>
 <section class="card" aria-labelledby="ptH">
-  <div class="head"><h2 id="ptH">মূল্য তালিকা</h2></div>
+  <div class="head"><h2 id="ptH" data-i="ptH">মূল্য তালিকা</h2></div>
   <table class="pt">
-    <thead><tr><th>বই</th><th>মুদ্রিত মূল্য</th><th>১-৯ কপি<br>২০% ছাড়</th><th class="bestH">১০+ কপি<br>৩০% ছাড়</th></tr></thead>
+    <thead><tr><th data-i="thB">বই</th><th data-i="thP">মুদ্রিত মূল্য</th><th data-i="th20">১-৯ কপি<br>২০% ছাড়</th><th class="bestH" data-i="th30">১০+ কপি<br>৩০% ছাড়</th></tr></thead>
     <tbody id="prices"></tbody>
   </table>
-  <div class="offer"><span style="font-size:24px">🎁</span><span><b>সব বই মিলিয়ে ১০ কপি বা বেশি নিলে প্রতিটি বইয়ে ৩০% ছাড়।</b><br>ব্যক্তি, পরিবার বা মাদ্রাসা, সবার জন্য একই সুযোগ।</span></div>
+  <div class="offer"><span style="font-size:24px">🎁</span><span data-i="offer"><b>সব বই মিলিয়ে ১০ কপি বা বেশি নিলে প্রতিটি বইয়ে ৩০% ছাড়।</b><br>ব্যক্তি, পরিবার বা মাদ্রাসা, সবার জন্য একই সুযোগ।</span></div>
 </section>
 
 <form id="order" novalidate>
 <section class="card" aria-labelledby="s1">
-  <div class="head"><span class="num">১</span><div><h2 id="s1">আপনার তথ্য</h2><p>বই পাঠানো ও যোগাযোগের জন্য</p></div></div>
-  <div class="seg" role="radiogroup" aria-label="কে অর্ডার করছেন">
-    <label><input type="radio" name="type" value="ব্যক্তিগত" checked><span class="ic">👤</span>ব্যক্তিগত<small>নিজে বা পরিবারের জন্য</small></label>
-    <label><input type="radio" name="type" value="মাদ্রাসা/প্রতিষ্ঠান"><span class="ic">🏫</span>মাদ্রাসা / প্রতিষ্ঠান<small>শিক্ষার্থীদের জন্য</small></label>
+  <div class="head"><span class="num" data-i="n1">১</span><div><h2 id="s1" data-i="s1">আপনার তথ্য</h2><p data-i="s1p">বই পাঠানো ও যোগাযোগের জন্য</p></div></div>
+  <div class="seg" role="radiogroup">
+    <label><input type="radio" name="type" value="ব্যক্তিগত" checked><span class="ic">👤</span><span data-i="tInd">ব্যক্তিগত</span><small data-i="tIndS">নিজে বা পরিবারের জন্য</small></label>
+    <label><input type="radio" name="type" value="মাদ্রাসা/প্রতিষ্ঠান"><span class="ic">🏫</span><span data-i="tMad">মাদ্রাসা / প্রতিষ্ঠান</span><small data-i="tMadS">শিক্ষার্থীদের জন্য</small></label>
   </div>
-  <label class="f" id="instWrap" hidden><span>প্রতিষ্ঠানের নাম <i>*</i></span><input name="institution" autocomplete="organization" maxlength="120"><span class="msg">প্রতিষ্ঠানের নাম লিখুন</span></label>
+  <label class="f" id="instWrap" hidden><span><span data-i="inst">প্রতিষ্ঠানের নাম</span> <i>*</i></span><input name="institution" autocomplete="organization" maxlength="120"><span class="msg" data-i="instE">প্রতিষ্ঠানের নাম লিখুন</span></label>
   <div class="row2">
-    <label class="f"><span id="nameLbl">আপনার নাম <i>*</i></span><input name="name" autocomplete="name" maxlength="80" required><span class="msg">নাম লিখুন</span></label>
-    <label class="f"><span>মোবাইল নম্বর <i>*</i></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="14" required><span class="msg">সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন</span></label>
+    <label class="f"><span><span id="nameLbl">আপনার নাম</span> <i>*</i></span><input name="name" autocomplete="name" maxlength="80" required><span class="msg" data-i="nameE">নাম লিখুন</span></label>
+    <label class="f"><span><span data-i="phone">মোবাইল নম্বর</span> <i>*</i></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="14" required><span class="msg" data-i="phoneE">সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন</span></label>
   </div>
-  <label class="f"><span>পূর্ণ ঠিকানা <i>*</i> <em>(বাসা/গ্রাম, এলাকা, থানা, জেলা)</em></span><textarea name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea><span class="msg">বই পাঠানোর ঠিকানা লিখুন</span></label>
-  <div class="f"><span>বই কীভাবে নেবেন?</span>
-    <div class="seg" role="radiogroup" aria-label="বই কীভাবে নেবেন">
-      <label><input type="radio" name="delivery" value="কুরিয়ারে পাঠানো" checked><span class="ic">🚚</span>কুরিয়ারে পাঠাবেন</label>
-      <label><input type="radio" name="delivery" value="সিলেট অফিস থেকে সংগ্রহ"><span class="ic">🏢</span>অফিস থেকে নেব<small>সুবিদবাজার, সিলেট</small></label>
+  <label class="f"><span><span data-i="addr">পূর্ণ ঠিকানা</span> <i>*</i> <em data-i="addrH">(বাসা/গ্রাম, এলাকা, থানা, জেলা)</em></span><textarea name="address" rows="2" autocomplete="street-address" maxlength="300" required></textarea><span class="msg" data-i="addrE">বই পাঠানোর ঠিকানা লিখুন</span></label>
+  <div class="f"><span data-i="dlv">বই কীভাবে নেবেন?</span>
+    <div class="seg seg3" role="radiogroup">
+      <label><input type="radio" name="delivery" value="সিলেটের ভেতরে কুরিয়ার" data-fee="60" checked><span class="ic">🚚</span><span data-i="dIn">সিলেটের ভেতরে</span><span class="fee" data-fee-l="60"></span></label>
+      <label><input type="radio" name="delivery" value="সিলেটের বাইরে কুরিয়ার" data-fee="120"><span class="ic">📦</span><span data-i="dOut">সিলেটের বাইরে</span><span class="fee" data-fee-l="120"></span></label>
+      <label><input type="radio" name="delivery" value="অফিস থেকে সংগ্রহ" data-fee="0"><span class="ic">🏢</span><span data-i="dOff">অফিস থেকে নেব</span><span class="fee" data-fee-l="0"></span></label>
     </div>
   </div>
 </section>
 
 <section class="card" aria-labelledby="s2">
-  <div class="head"><span class="num">২</span><div><h2 id="s2">বই নির্বাচন</h2><p>প্রতিটি বই কয় কপি নেবেন</p></div></div>
+  <div class="head"><span class="num" data-i="n2">২</span><div><h2 id="s2" data-i="s2">বই নির্বাচন</h2><p data-i="s2p">প্রতিটি বই কয় কপি নেবেন</p></div></div>
   <div id="books"></div>
-  <button type="button" class="setbtn" id="addSet">＋ পুরো সেট যোগ করুন (৫টি বই, একটি করে)</button>
+  <button type="button" class="setbtn" id="addSet" data-i="set">＋ পুরো সেট যোগ করুন (৫টি বই, একটি করে)</button>
   <div class="nudge" id="nudge" aria-live="polite"></div>
   <div class="sum" id="sum">
-    <div><span>মোট কপি</span><span id="sCopies">০</span></div>
-    <div><span>মুদ্রিত মূল্য</span><span id="sFull">৳০</span></div>
-    <div class="save"><span>ছাড় (<span id="sPct">২০</span>%)</span><span id="sOff">− ৳০</span></div>
-    <div class="total"><span>পরিশোধযোগ্য</span><span id="sTot">৳০</span></div>
+    <div><span data-i="sC">মোট কপি</span><span id="sCopies"></span></div>
+    <div><span data-i="sF">মুদ্রিত মূল্য</span><span id="sFull"></span></div>
+    <div class="save"><span id="sOffL"></span><span id="sOff"></span></div>
+    <div><span data-i="sB">বইয়ের মূল্য</span><span id="sBooks"></span></div>
+    <div><span id="sDelL"></span><span id="sDel"></span></div>
+    <div class="total"><span data-i="sT">পরিশোধযোগ্য</span><span id="sTot"></span></div>
   </div>
-  <p class="msg" id="booksErr" style="display:none;color:var(--err);font-weight:600;margin:8px 0 0">অন্তত একটি বই নির্বাচন করুন</p>
+  <p class="msg" id="booksErr" style="display:none;color:var(--err);font-weight:600;margin:8px 0 0" data-i="booksE">অন্তত একটি বই নির্বাচন করুন</p>
 </section>
 
 <section class="card" aria-labelledby="s3">
-  <div class="head"><span class="num">৩</span><div><h2 id="s3">মূল্য পরিশোধ</h2><p>পুরো মূল্য অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন</p></div></div>
-  <div class="paynote">নিচের যেকোনো মাধ্যমে <b>পরিশোধযোগ্য পুরো টাকা</b> পাঠান, তারপর ট্রানজেকশন আইডি লিখে অর্ডার জমা দিন। প্রয়োজনে <a href="tel:+8801733235384"><b>01733-235384</b></a> নম্বরে যোগাযোগ করুন।</div>
-  <div class="seg" role="radiogroup" aria-label="পরিশোধের মাধ্যম">
-    <label><input type="radio" name="payment" value="বিকাশ" checked><span class="ic">📱</span>বিকাশ<small>সেন্ড মানি</small></label>
-    <label><input type="radio" name="payment" value="ইসলামী ব্যাংক"><span class="ic">🏦</span>ব্যাংক<small>ইসলামী ব্যাংক</small></label>
+  <div class="head"><span class="num" data-i="n3">৩</span><div><h2 id="s3" data-i="s3">মূল্য পরিশোধ</h2><p data-i="s3p">পুরো মূল্য অগ্রিম পরিশোধ করে অর্ডার নিশ্চিত করুন</p></div></div>
+  <div class="paynote" data-i="payN">নিচের যেকোনো মাধ্যমে <b>পরিশোধযোগ্য পুরো টাকা</b> (ডেলিভারি চার্জসহ) পাঠান, তারপর ট্রানজেকশন আইডি লিখে অর্ডার জমা দিন। প্রয়োজনে <a href="tel:+8801733235384"><b>01733-235384</b></a> নম্বরে যোগাযোগ করুন।</div>
+  <div class="seg" role="radiogroup">
+    <label><input type="radio" name="payment" value="বিকাশ" checked><span class="ic">📱</span><span data-i="pB">বিকাশ</span><small data-i="pBS">সেন্ড মানি</small></label>
+    <label><input type="radio" name="payment" value="ইসলামী ব্যাংক"><span class="ic">🏦</span><span data-i="pI">ব্যাংক</span><small data-i="pIS">ইসলামী ব্যাংক</small></label>
   </div>
-  <div class="acc show" data-pay="বিকাশ"><div><small>বিকাশ পার্সোনাল নম্বর (সেন্ড মানি)</small><span class="no">01727723883</span></div><button type="button" class="copy" data-copy="01727723883">কপি</button></div>
-  <div class="acc" data-pay="ইসলামী ব্যাংক"><div><small>ইসলামী ব্যাংক বাংলাদেশ পিএলসি, জিন্দাবাজার শাখা, সিলেট<br>হিসাবের নাম: <b>Saidul Hasan</b></small><span class="no">20503090200199202</span></div><button type="button" class="copy" data-copy="20503090200199202">কপি</button></div>
-  <p class="amt">পাঠাতে হবে: <b id="payAmt">৳০</b></p>
+  <div class="acc show" data-pay="বিকাশ"><div><small data-i="accB">বিকাশ পার্সোনাল নম্বর (সেন্ড মানি)</small><span class="no">01727723883</span></div><button type="button" class="copy" data-copy="01727723883" data-i="copy">কপি</button></div>
+  <div class="acc" data-pay="ইসলামী ব্যাংক"><div><small data-i="accI">ইসলামী ব্যাংক বাংলাদেশ পিএলসি, জিন্দাবাজার শাখা, সিলেট<br>হিসাবের নাম: <b>Saidul Hasan</b></small><span class="no">20503090200199202</span></div><button type="button" class="copy" data-copy="20503090200199202" data-i="copy">কপি</button></div>
+  <p class="amt"><span data-i="amt">পাঠাতে হবে:</span> <b id="payAmt"></b></p>
   <div class="row2">
-    <label class="f"><span id="fromLbl">যে নম্বর থেকে পাঠিয়েছেন <i>*</i></span><input name="payer" maxlength="60" autocomplete="off" required><span class="msg">এই ঘরটি পূরণ করুন</span></label>
-    <label class="f"><span>ট্রানজেকশন আইডি <i>*</i></span><input name="trx" maxlength="40" autocomplete="off" placeholder="যেমন: BKX7A9C2DQ" required><span class="msg">ট্রানজেকশন আইডি লিখুন</span></label>
+    <label class="f"><span><span id="fromLbl"></span> <i>*</i></span><input name="payer" maxlength="60" autocomplete="off" required><span class="msg" data-i="payerE">এই ঘরটি পূরণ করুন</span></label>
+    <label class="f"><span><span data-i="trx">ট্রানজেকশন আইডি</span> <i>*</i></span><input name="trx" maxlength="40" autocomplete="off" required data-ph="trxP" placeholder="যেমন: BKX7A9C2DQ"><span class="msg" data-i="trxE">ট্রানজেকশন আইডি লিখুন</span></label>
   </div>
-  <label class="f"><span>কিছু বলার থাকলে <em>(ঐচ্ছিক)</em></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
-  <p class="help">ℹ️ <span>পেমেন্ট মিলিয়ে আমরা ফোনে অর্ডার কনফার্ম করব। কুরিয়ার চার্জ প্রযোজ্য হলে ফোনে জানানো হবে।</span></p>
+  <label class="f"><span><span data-i="note">কিছু বলার থাকলে</span> <em data-i="opt">(ঐচ্ছিক)</em></span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+  <p class="help">ℹ️ <span data-i="help">পেমেন্ট মিলিয়ে আমরা ফোনে অর্ডার কনফার্ম করব।</span></p>
   <p class="formerr" id="formErr" role="alert"></p>
-  <button class="btn" type="submit" id="go">অর্ডার নিশ্চিত করুন</button>
-  <p class="secure">🔒 আপনার তথ্য শুধু অর্ডার ও ডেলিভারির কাজে ব্যবহার হবে</p>
+  <button class="btn" type="submit" id="go" data-i="go">অর্ডার নিশ্চিত করুন</button>
+  <p class="secure" data-i="secure">🔒 আপনার তথ্য শুধু অর্ডার ও ডেলিভারির কাজে ব্যবহার হবে</p>
 </section>
 </form>
 
 <section class="card done" id="done" hidden tabindex="-1">
   <div class="tick">✓</div>
-  <h2 id="doneH">জাযাকাল্লাহু খাইরান!</h2>
-  <p style="margin:6px 0 0" id="doneP">আপনার প্রি-অর্ডার সফলভাবে জমা হয়েছে।</p>
-  <span class="oid">অর্ডার নং: <span id="oid"></span></span>
+  <h2 id="doneH"></h2>
+  <p style="margin:6px 0 0" id="doneP"></p>
+  <span class="oid"><span data-i="oid">অর্ডার নং:</span> <span id="oid"></span></span>
   <div class="rec" id="rec"></div>
-  <p class="help" style="justify-content:center">পেমেন্ট মিলিয়ে আমরা খুব শীঘ্রই ফোন করব। প্রয়োজনে 01733-235384 নম্বরে যোগাযোগ করুন।</p>
-  <a class="wa" id="wa" target="_blank" rel="noopener">💬 WhatsApp-এ অর্ডারের তথ্য পাঠান</a>
+  <p class="help" style="justify-content:center" data-i="doneHelp">পেমেন্ট মিলিয়ে আমরা খুব শীঘ্রই ফোন করব। প্রয়োজনে 01733-235384 নম্বরে যোগাযোগ করুন।</p>
+  <a class="wa" id="wa" target="_blank" rel="noopener"></a>
 </section>
 
 <section class="card contact">
   <a class="ph" href="tel:+8801733235384">📞 01733-235384</a><br>
-  📍 আল বায়ান ইনস্টিটিউশন, সুবিদবাজার, আইয়ুব কমপ্লেক্স, দ্বিতীয় তলা, সিলেট<br>
+  📍 <span data-i="addrOff">আল বায়ান ইনস্টিটিউশন, সুবিদবাজার, আইয়ুব কমপ্লেক্স, দ্বিতীয় তলা, সিলেট</span><br>
   <a href="https://albayaninstitute.com">albayaninstitute.com</a> · <a href="https://facebook.com/albayanarabi">facebook.com/albayanarabi</a>
 </section>
 </main>
-<footer>দ্রষ্টব্য: মুদ্রাস্ফীতি বা কাঁচামালের মূল্য বৃদ্ধির কারণে বইয়ের মূল্য বাড়তে পারে।<br>© আল বায়ান প্রকাশনা</footer>
+<footer><span data-i="foot">দ্রষ্টব্য: মুদ্রাস্ফীতি বা কাঁচামালের মূল্য বৃদ্ধির কারণে বইয়ের মূল্য বাড়তে পারে।</span><br>© <span data-i="pub">আল বায়ান প্রকাশনা</span></footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="t"><small id="stCopies">০ কপি</small><b id="stTot">৳০</b></div>
-  <a href="#s3">পরিশোধ ও অর্ডার →</a>
+  <div class="t"><small id="stCopies"></small><b id="stTot"></b></div>
+  <a href="#s3" data-i="stGo">পরিশোধ ও অর্ডার →</a>
 </div>
 
 <script>
@@ -244,57 +258,107 @@ const ORDER_ENDPOINT = '';
 const WHATSAPP = '8801733235384';
 const BULK = 10;
 const BOOKS = [
-  {id:'k1', short:'কিডস-১', name:'কায়েদাতুল বায়ান কিডস-১', full:230, d20:184, d30:161, c:'#b91c1c'},
-  {id:'k2', short:'কিডস-২', name:'কায়েদাতুল বায়ান কিডস-২', full:210, d20:168, d30:147, c:'#c2410c'},
-  {id:'k3', short:'কিডস-৩', name:'কায়েদাতুল বায়ান কিডস-৩', full:190, d20:152, d30:133, c:'#0f766e'},
-  {id:'k4', short:'কিডস-৪', name:'কায়েদাতুল বায়ান কিডস-৪', full:175, d20:140, d30:123, c:'#1d4ed8'},
-  {id:'tj', short:'তাজভীদ', name:'তাজভীদুল বায়ান', full:220, d20:176, d30:154, c:'#5b1015'},
+  {id:'k1', bn:'কায়েদাতুল বায়ান কিডস-১', en:'Qayedatul Bayan Kids 1', sbn:'কিডস-১', sen:'Kids 1', full:230, d20:184, d30:161},
+  {id:'k2', bn:'কায়েদাতুল বায়ান কিডস-২', en:'Qayedatul Bayan Kids 2', sbn:'কিডস-২', sen:'Kids 2', full:210, d20:168, d30:147},
+  {id:'k3', bn:'কায়েদাতুল বায়ান কিডস-৩', en:'Qayedatul Bayan Kids 3', sbn:'কিডস-৩', sen:'Kids 3', full:190, d20:152, d30:133},
+  {id:'k4', bn:'কায়েদাতুল বায়ান কিডস-৪', en:'Qayedatul Bayan Kids 4', sbn:'কিডস-৪', sen:'Kids 4', full:175, d20:140, d30:123},
+  {id:'tj', bn:'তাজভীদুল বায়ান', en:'Tajweedul Bayan', sbn:'তাজভীদুল বায়ান', sen:'Tajweedul Bayan', full:220, d20:176, d30:154},
 ];
-const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-const tk = n => '৳' + bn(n.toLocaleString('en-IN'));
+const EN = {
+  pub:'Al Bayan Publications', h1:'Qayedatul Bayan Series', sub:'Pre-order now open',
+  by:'Researched and compiled by Shaykh Sayeed bin Nuruzzaman Madani',
+  c1:'📚 Kids 1-4 + Tajweedul Bayan', c2:'🏷️ 20% off', c3:'🎁 30% off on 10+ copies',
+  ptH:'Price list', thB:'Book', thP:'Printed price', th20:'1-9 copies<br>20% off', th30:'10+ copies<br>30% off',
+  offer:'<b>Order 10 or more copies in total and get 30% off every book.</b><br>The same offer for individuals, families and madrasas.',
+  n1:'1', n2:'2', n3:'3',
+  s1:'Your details', s1p:'For delivery and contact', tInd:'Individual', tIndS:'For yourself or family', tMad:'Madrasa / Institution', tMadS:'For students',
+  inst:'Institution name', instE:'Enter the institution name', nameE:'Enter your name', phone:'Mobile number', phoneE:'Enter a valid 11-digit mobile number',
+  addr:'Full address', addrH:'(house/village, area, thana, district)', addrE:'Enter the delivery address',
+  dlv:'How will you receive the books?', dIn:'Inside Sylhet', dOut:'Outside Sylhet', dOff:'Pick up from office',
+  s2:'Choose books', s2p:'How many copies of each book', set:'＋ Add the full set (5 books, one each)',
+  sC:'Total copies', sF:'Printed price', sB:'Books total', sT:'Total payable', booksE:'Please choose at least one book',
+  s3:'Payment', s3p:'Pay the full amount in advance to confirm your order',
+  payN:'Send the <b>full payable amount</b> (including delivery) by any method below, then enter the transaction ID and submit. For help call <a href="tel:+8801733235384"><b>01733-235384</b></a>.',
+  pB:'bKash', pBS:'Send Money', pI:'Bank', pIS:'Islami Bank', accB:'bKash personal number (Send Money)',
+  accI:'Islami Bank Bangladesh PLC, Zindabazar Branch, Sylhet<br>Account name: <b>Saidul Hasan</b>', copy:'Copy',
+  amt:'Amount to send:', payerE:'Please fill in this field', trx:'Transaction ID', trxP:'e.g. BKX7A9C2DQ', trxE:'Enter the transaction ID',
+  note:'Anything else?', opt:'(optional)', help:'We will check your payment and call to confirm the order.',
+  go:'Confirm order', secure:'🔒 Your details are used only for this order and its delivery',
+  oid:'Order no:', doneHelp:'We will check your payment and call you soon. For help call 01733-235384.',
+  addrOff:'Al Bayan Institution, Subidbazar, Ayub Complex, 2nd floor, Sylhet',
+  foot:'Note: book prices may rise due to inflation or higher material costs.', stGo:'Pay & order →',
+};
+let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ab-lang') || 'bn';
+if (lang !== 'en') lang = 'bn';
+const L = (b, e) => lang === 'en' ? e : b;
+const bnD = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const num = n => lang === 'en' ? String(n) : bnD(n);
+const tk = n => '৳' + num(n.toLocaleString('en-IN'));
 const $ = s => document.querySelector(s);
 const form = $('#order');
 const F = n => form.elements[n];
+document.querySelectorAll('[data-i]').forEach(el => el.dataset.bn = el.innerHTML);
+document.querySelectorAll('[data-ph]').forEach(el => el.dataset.bnph = el.placeholder);
 
-$('#prices').innerHTML = BOOKS.map(b => `<tr><td>${b.name.replace('কায়েদাতুল বায়ান ', '')}</td><td><s>${tk(b.full)}</s></td><td class="b">${tk(b.d20)}</td><td class="best">${tk(b.d30)}</td></tr>`).join('');
-$('#books').innerHTML = BOOKS.map(b => `
-  <div class="book" id="bk-${b.id}">
-    <img class="cover" src="img/${b.id}.jpg" alt="${b.name} বইয়ের কভার" width="58" height="82" loading="lazy">
-    <div class="binfo"><div class="n">${b.name}</div><div class="p"><s>${tk(b.full)}</s> <b>${tk(b.d20)}</b> · ১০+ কপিতে ${tk(b.d30)}</div></div>
-    <div class="step"><button type="button" data-d="-1" data-b="${b.id}" aria-label="${b.name} এক কপি কমান">−</button><input name="${b.id}" type="number" min="0" max="5000" value="0" inputmode="numeric" aria-label="${b.name} কপি সংখ্যা"><button type="button" data-d="1" data-b="${b.id}" aria-label="${b.name} এক কপি বাড়ান">+</button></div>
-  </div>`).join('');
+function drawBooks() {
+  const keep = {}; BOOKS.forEach(b => keep[b.id] = F(b.id) ? F(b.id).value : 0);
+  $('#prices').innerHTML = BOOKS.map(b => `<tr><td>${L(b.sbn, b.sen)}</td><td><s>${tk(b.full)}</s></td><td class="b">${tk(b.d20)}</td><td class="best">${tk(b.d30)}</td></tr>`).join('');
+  $('#books').innerHTML = BOOKS.map(b => `
+    <div class="book" id="bk-${b.id}">
+      <img class="cover" src="img/${b.id}.jpg" alt="${L(b.bn + ' বইয়ের কভার', b.en + ' cover')}" width="58" height="82" loading="lazy">
+      <div class="binfo"><div class="n">${L(b.bn, b.en)}</div><div class="p"><s>${tk(b.full)}</s> <b>${tk(b.d20)}</b> · ${L('১০+ কপিতে', '10+ copies:')} ${tk(b.d30)}</div></div>
+      <div class="step"><button type="button" data-d="-1" data-b="${b.id}" aria-label="${L(b.bn + ' এক কপি কমান', 'One less ' + b.en)}">−</button><input name="${b.id}" type="number" min="0" max="5000" value="${keep[b.id] || 0}" inputmode="numeric" aria-label="${L(b.bn + ' কপি সংখ্যা', b.en + ' copies')}"><button type="button" data-d="1" data-b="${b.id}" aria-label="${L(b.bn + ' এক কপি বাড়ান', 'One more ' + b.en)}">+</button></div>
+    </div>`).join('');
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = L('প্রি-অর্ডার | কায়েদাতুল বায়ান সিরিজ | আল বায়ান প্রকাশনা', 'Pre-order | Qayedatul Bayan Series | Al Bayan Publications');
+  document.querySelectorAll('[data-i]').forEach(el => el.innerHTML = lang === 'en' ? EN[el.dataset.i] : el.dataset.bn);
+  document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = lang === 'en' ? EN[el.dataset.ph] : el.dataset.bnph);
+  document.querySelectorAll('[data-fee-l]').forEach(el => { const f = +el.dataset.feeL; el.textContent = f ? tk(f) : L('ফ্রি', 'Free'); });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  drawBooks(); syncType(); syncPay(); render();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; try { localStorage.setItem('ab-lang', lang); } catch (x) {}
+  applyLang();
+});
 
 const qty = id => Math.min(5000, Math.max(0, parseInt(F(id).value, 10) || 0));
+const fee = () => +form.querySelector('input[name=delivery]:checked').dataset.fee;
 function calc() {
   const copies = BOOKS.reduce((s, b) => s + qty(b.id), 0);
   const bulk = copies >= BULK;
   const full = BOOKS.reduce((s, b) => s + qty(b.id) * b.full, 0);
-  const total = BOOKS.reduce((s, b) => s + qty(b.id) * (bulk ? b.d30 : b.d20), 0);
-  return {copies, bulk, full, total, pct: bulk ? 30 : 20};
+  const books = BOOKS.reduce((s, b) => s + qty(b.id) * (bulk ? b.d30 : b.d20), 0);
+  const del = copies ? fee() : 0;
+  return {copies, bulk, full, books, del, total: books + del, pct: bulk ? 30 : 20};
 }
+let submitted = false;
 function render() {
   const c = calc();
   BOOKS.forEach(b => $('#bk-' + b.id).classList.toggle('on', qty(b.id) > 0));
-  $('#sCopies').textContent = bn(c.copies);
+  $('#sCopies').textContent = num(c.copies);
   $('#sFull').textContent = tk(c.full);
-  $('#sPct').textContent = bn(c.pct);
-  $('#sOff').textContent = '− ' + tk(c.full - c.total);
+  $('#sOffL').textContent = L(`ছাড় (${num(c.pct)}%)`, `Discount (${c.pct}%)`);
+  $('#sOff').textContent = '− ' + tk(c.full - c.books);
+  $('#sBooks').textContent = tk(c.books);
+  const d = form.querySelector('input[name=delivery]:checked').value;
+  $('#sDelL').textContent = L('ডেলিভারি চার্জ', 'Delivery charge') + (d === 'অফিস থেকে সংগ্রহ' ? L(' (অফিস থেকে সংগ্রহ)', ' (office pickup)') : '');
+  $('#sDel').textContent = c.del ? tk(c.del) : (c.copies ? L('ফ্রি', 'Free') : tk(0));
   $('#sTot').textContent = $('#payAmt').textContent = $('#stTot').textContent = tk(c.total);
-  $('#stCopies').textContent = `${bn(c.copies)} কপি · ${bn(c.pct)}% ছাড়`;
+  $('#stCopies').textContent = L(`${num(c.copies)} কপি · ${num(c.pct)}% ছাড়`, `${c.copies} copies · ${c.pct}% off`);
   const n = $('#nudge');
   if (c.copies && !c.bulk) {
-    const more = BULK - c.copies;
-    const extra = BOOKS.reduce((s, b) => s + qty(b.id) * (b.d20 - b.d30), 0);
     n.className = 'nudge up';
-    n.innerHTML = `আর মাত্র <b>${bn(more)} কপি</b> যোগ করলেই সব বইয়ে ৩০% ছাড় পাবেন!<div class="bar"><i style="width:${c.copies / BULK * 100}%"></i></div>`;
+    n.innerHTML = L(`আর মাত্র <b>${num(BULK - c.copies)} কপি</b> যোগ করলেই সব বইয়ে ৩০% ছাড় পাবেন!`, `Add just <b>${BULK - c.copies} more ${BULK - c.copies === 1 ? 'copy' : 'copies'}</b> to get 30% off every book!`) + `<div class="bar"><i style="width:${c.copies / BULK * 100}%"></i></div>`;
   } else if (c.bulk) {
     n.className = 'nudge yay';
-    n.innerHTML = `🎉 মাশাআল্লাহ! আপনি ৩০% ছাড় পাচ্ছেন, সাশ্রয় ${tk(c.full - c.total)}`;
+    n.innerHTML = L(`🎉 মাশাআল্লাহ! আপনি ৩০% ছাড় পাচ্ছেন, সাশ্রয় ${tk(c.full - c.books)}`, `🎉 MashaAllah! You get 30% off and save ${tk(c.full - c.books)}`);
   } else n.className = 'nudge';
   if (c.copies) $('#booksErr').style.display = 'none';
   $('#sticky').classList.toggle('show', c.copies > 0 && !submitted);
 }
-let submitted = false;
 $('#books').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   F(b.dataset.b).value = Math.max(0, qty(b.dataset.b) + Number(b.dataset.d)); render();
@@ -305,26 +369,27 @@ $('#addSet').onclick = () => { BOOKS.forEach(b => F(b.id).value = qty(b.id) + 1)
 function syncType() {
   const inst = F('type').value !== 'ব্যক্তিগত';
   $('#instWrap').hidden = !inst;
-  $('#nameLbl').innerHTML = (inst ? 'দায়িত্বশীলের নাম' : 'আপনার নাম') + ' <i>*</i>';
+  $('#nameLbl').textContent = inst ? L('দায়িত্বশীলের নাম', 'Contact person') : L('আপনার নাম', 'Your name');
 }
 function syncPay() {
   const p = F('payment').value;
   document.querySelectorAll('.acc').forEach(a => a.classList.toggle('show', a.dataset.pay === p));
-  $('#fromLbl').innerHTML = (p === 'বিকাশ' ? 'যে বিকাশ নম্বর থেকে পাঠিয়েছেন' : 'প্রেরকের নাম / হিসাব নম্বর') + ' <i>*</i>';
-  F('payer').placeholder = p === 'বিকাশ' ? '01XXXXXXXXX' : 'যে নামে বা হিসাব থেকে পাঠিয়েছেন';
+  $('#fromLbl').textContent = p === 'বিকাশ' ? L('যে বিকাশ নম্বর থেকে পাঠিয়েছেন', 'bKash number you sent from') : L('প্রেরকের নাম / হিসাব নম্বর', "Sender's name / account number");
+  F('payer').placeholder = p === 'বিকাশ' ? '01XXXXXXXXX' : L('যে নামে বা হিসাব থেকে পাঠিয়েছেন', 'Name or account you sent from');
   F('payer').inputMode = p === 'বিকাশ' ? 'numeric' : 'text';
 }
 form.addEventListener('change', e => {
   if (e.target.name === 'type') syncType();
   if (e.target.name === 'payment') syncPay();
+  if (e.target.name === 'delivery') render();
 });
 form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid'); });
-document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '✓ কপি হয়েছে'; }
-  catch (x) { b.textContent = 'নম্বরটি চেপে ধরে কপি করুন'; }
-  setTimeout(() => b.textContent = 'কপি', 2200);
-});
-syncType(); syncPay(); render();
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = L('✓ কপি হয়েছে', '✓ Copied'); }
+  catch (x) { b.textContent = L('চেপে ধরে কপি করুন', 'Long-press to copy'); }
+  setTimeout(() => b.textContent = L('কপি', 'Copy'), 2200);
+}));
+applyLang();
 
 const toEn = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 const cleanPhone = s => toEn(s).replace(/[^\d]/g, '').replace(/^88/, '');
@@ -345,47 +410,56 @@ form.addEventListener('submit', async e => {
   check('payer', v('payment') === 'বিকাশ' ? /^01[3-9]\d{8}$/.test(payer) : payer.length >= 2);
   check('trx', v('trx').length >= 4);
   if (bad.length) {
-    $('#formErr').textContent = 'লাল চিহ্নিত ঘরগুলো ঠিক করে আবার চেষ্টা করুন।';
+    $('#formErr').textContent = L('লাল চিহ্নিত ঘরগুলো ঠিক করে আবার চেষ্টা করুন।', 'Please fix the fields marked in red and try again.');
     bad[0].focus({preventScroll: true}); bad[0].scrollIntoView({behavior: 'smooth', block: 'center'});
     return;
   }
   $('#formErr').textContent = '';
   const now = new Date();
   const oid = 'AB' + String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const items = BOOKS.filter(b => qty(b.id)).map(b => `${b.short} × ${qty(b.id)}`).join(', ');
+  const items = BOOKS.filter(b => qty(b.id)).map(b => `${b.sbn} × ${qty(b.id)}`).join(', ');
+  const itemsShown = BOOKS.filter(b => qty(b.id)).map(b => `${L(b.sbn, b.sen)} × ${num(qty(b.id))}`).join(', ');
   const data = {
-    order_id: oid, type: v('type'), institution: inst ? v('institution') : '', name: v('name'), phone,
+    order_id: oid, lang, type: v('type'), institution: inst ? v('institution') : '', name: v('name'), phone,
     address: v('address'), delivery: v('delivery'),
     k1: qty('k1'), k2: qty('k2'), k3: qty('k3'), k4: qty('k4'), tj: qty('tj'),
-    copies: c.copies, discount: c.pct + '%', full: c.full, total: c.total,
+    copies: c.copies, discount: c.pct + '%', full: c.full, books: c.books, delivery_fee: c.del, total: c.total,
     payment: v('payment'), payer, trx: v('trx').toUpperCase(), note: v('note'), items,
   };
-  const go = $('#go'); go.disabled = true; go.textContent = 'জমা হচ্ছে...';
+  const go = $('#go'); go.disabled = true; go.textContent = L('জমা হচ্ছে...', 'Submitting...');
   try {
     if (ORDER_ENDPOINT) await fetch(ORDER_ENDPOINT, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(data)});
   } catch (x) {
-    go.disabled = false; go.textContent = 'অর্ডার নিশ্চিত করুন';
-    $('#formErr').textContent = 'ইন্টারনেট সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা 01733-235384 নম্বরে কল করুন।';
+    go.disabled = false; go.textContent = L('অর্ডার নিশ্চিত করুন', 'Confirm order');
+    $('#formErr').textContent = L('ইন্টারনেট সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা 01733-235384 নম্বরে কল করুন।', 'Connection problem. Please try again, or call 01733-235384.');
     return;
   }
   submitted = true;
   const rows = [
-    ['নাম', (inst ? data.institution + ', ' : '') + data.name], ['মোবাইল', phone], ['বই', items],
-    ['মোট কপি', bn(c.copies) + ` (${bn(c.pct)}% ছাড়)`], ['পরিশোধিত', tk(c.total) + ' · ' + data.payment], ['ট্রানজেকশন আইডি', data.trx],
+    [L('নাম', 'Name'), (inst ? data.institution + ', ' : '') + data.name], [L('মোবাইল', 'Mobile'), phone], [L('বই', 'Books'), itemsShown],
+    [L('মোট কপি', 'Copies'), num(c.copies) + L(` (${num(c.pct)}% ছাড়)`, ` (${c.pct}% off)`)],
+    [L('ডেলিভারি চার্জ', 'Delivery'), c.del ? tk(c.del) : L('ফ্রি (অফিস থেকে সংগ্রহ)', 'Free (office pickup)')],
+    [L('পরিশোধিত', 'Paid'), tk(c.total) + ' · ' + (lang === 'en' ? (data.payment === 'বিকাশ' ? 'bKash' : 'Islami Bank') : data.payment)],
+    [L('ট্রানজেকশন আইডি', 'Transaction ID'), data.trx],
   ];
   const rec = $('#rec'); rec.textContent = '';
   rows.forEach(([a, b]) => { const d = document.createElement('div'); const x = document.createElement('span'); const y = document.createElement('span'); x.textContent = a; y.textContent = b; d.append(x, y); rec.append(d); });
   $('#oid').textContent = oid;
-  const msg = `আসসালামু আলাইকুম। আমি কায়েদাতুল বায়ান সিরিজ প্রি-অর্ডার করেছি।\nঅর্ডার নং: ${oid}\n${inst ? 'প্রতিষ্ঠান: ' + data.institution + '\n' : ''}নাম: ${data.name}\nমোবাইল: ${phone}\nবই: ${items}\nমোট: ${c.total} টাকা (${c.pct}% ছাড়)\nপেমেন্ট: ${data.payment}, TrxID: ${data.trx}`;
+  const msg = `আসসালামু আলাইকুম। আমি কায়েদাতুল বায়ান সিরিজ প্রি-অর্ডার করেছি।\nঅর্ডার নং: ${oid}\n${inst ? 'প্রতিষ্ঠান: ' + data.institution + '\n' : ''}নাম: ${data.name}\nমোবাইল: ${phone}\nঠিকানা: ${data.address}\nবই: ${items}\nডেলিভারি: ${data.delivery} (${c.del} টাকা)\nমোট: ${c.total} টাকা (${c.pct}% ছাড়)\nপেমেন্ট: ${data.payment}, প্রেরক: ${payer}, TrxID: ${data.trx}`;
   $('#wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  if (!ORDER_ENDPOINT) {
+  if (ORDER_ENDPOINT) {
+    $('#doneH').textContent = L('জাযাকাল্লাহু খাইরান!', 'JazakAllahu khairan!');
+    $('#doneP').textContent = L('আপনার প্রি-অর্ডার সফলভাবে জমা হয়েছে।', 'Your pre-order has been received.');
+    $('#wa').textContent = L('💬 WhatsApp-এ অর্ডারের তথ্য পাঠান', '💬 Send order details on WhatsApp');
+  } else {
     // No sheet connected yet: the order is sent to us on WhatsApp instead.
-    $('#doneH').textContent = 'আর একটি ধাপ বাকি!';
-    $('#doneP').textContent = 'WhatsApp-এ আপনার অর্ডারের বার্তাটি খুলেছে। সেটি Send করলেই অর্ডার সম্পন্ন হবে। না খুললে নিচের সবুজ বাটনে চাপুন।';
-    $('#wa').textContent = '💬 WhatsApp-এ অর্ডার পাঠান';
+    $('#doneH').textContent = L('আর একটি ধাপ বাকি!', 'One last step!');
+    $('#doneP').textContent = L('WhatsApp-এ আপনার অর্ডারের বার্তাটি খুলেছে। সেটি Send করলেই অর্ডার সম্পন্ন হবে। না খুললে নিচের সবুজ বাটনে চাপুন।', 'Your order message has opened in WhatsApp. Tap Send to complete the order. If it did not open, tap the green button below.');
+    $('#wa').textContent = L('💬 WhatsApp-এ অর্ডার পাঠান', '💬 Send order on WhatsApp');
     window.open($('#wa').href, '_blank');
   }
   form.hidden = true; $('#sticky').classList.remove('show');
+  document.querySelectorAll('.lang button').forEach(b => b.disabled = true);
   const done = $('#done'); done.hidden = false; done.scrollIntoView({behavior: 'smooth', block: 'start'}); done.focus({preventScroll: true});
 });
 </script>
