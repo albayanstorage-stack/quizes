@@ -1,6 +1,14 @@
 // Qayedatul Bayan lesson quiz engine. Each lesson page defines window.LESSON before loading this file.
 {
   const L = window.LESSON, $ = s => document.querySelector(s);
+  const I = window.I18N || { en: false, T: s => s }, T = I.T;
+  // English mode: text from assets/en.js, audio from assets/a/en/<hash of the English text>.mp3
+  const enA = s => L.shared + 'en/' + I.hash(s) + '.mp3';
+  const AUD = I.en ? {
+    q: q => enA(T(q.text)), intro: enA("Let's start the quiz! You get a star for every right answer."),
+    ok1: enA('MashaAllah! Exactly right!'), ok2: enA('Well done! Very nice!'), no: enA('Not quite, try again.'),
+    end: enA('MashaAllah! You finished the quiz. BarakAllahu feekum!')
+  } : { q: q => q.audio, intro: L.intro, ok1: L.shared + 'ok1.mp3', ok2: L.shared + 'ok2.mp3', no: L.shared + 'no.mp3', end: L.shared + 'end.mp3' };
   const ARROW = {
     down: '<svg viewBox="0 0 100 100"><path d="M50 8v70M26 56l24 26 24-26" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     up: '<svg viewBox="0 0 100 100"><path d="M50 92V22M26 44l24-26 24 26" fill="none" stroke="#991b1b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -35,26 +43,26 @@
   let qi = 0, stars = 0, firstTry = true;
   const qs = L.questions;
   function optHTML(o) {
-    if (o.arrow) return ARROW[o.arrow] + (o.label ? `<span>${esc(o.label)}</span>` : '');
-    if (o.color) return `<span style="width:84px;height:84px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#ccc'};border:4px solid #fff;box-shadow:0 2px 6px #0003"></span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
+    if (o.arrow) return ARROW[o.arrow] + (o.label ? `<span>${esc(T(o.label))}</span>` : '');
+    if (o.color) return `<span style="width:84px;height:84px;border-radius:50%;background:${/^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#ccc'};border:4px solid #fff;box-shadow:0 2px 6px #0003"></span>` + (o.label ? `<span>${esc(T(o.label))}</span>` : '');
     if (o.glyph) {
       const tf = [o.rot ? `rotate(${+o.rot}deg)` : '', o.flip ? 'scaleX(-1)' : ''].join(' ').trim();
-      return `<span class="ar" style="${tf ? `transform:${tf}` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(o.label)}</span>` : '');
+      return `<span class="ar" style="${tf ? `transform:${tf}` : ''}">${esc(o.glyph)}</span>` + (o.label ? `<span>${esc(T(o.label))}</span>` : '');
     }
-    return `<span style="font-size:${o.small ? 30 : 44}px">${esc(o.label)}</span>`;
+    return `<span style="font-size:${o.small ? 30 : 44}px">${esc(T(o.label))}</span>`;
   }
   function show() {
     const q = qs[qi]; firstTry = true;
     $('#count').textContent = `${qi + 1} / ${qs.length}`;
     $('#stars').innerHTML = qs.map((_, i) => i < stars ? '<b>★</b>' : '★').join('');
-    $('#q').innerHTML = `${esc(q.text)} <button class="hear" aria-label="আবার শোনো">🔊</button>`;
-    $('#q .hear').onclick = () => say(q.audio);
+    $('#q').innerHTML = `${esc(T(q.text))} <button class="hear" aria-label="${esc(T('আবার শোনো'))}">🔊</button>`;
+    $('#q .hear').onclick = () => say(AUD.q(q));
     $('#pic').innerHTML = q.pic ? q.pic.map(g => `<span class="ar">${esc(g)}</span>`).join('') : '';
     $('#pic').style.display = q.pic ? 'flex' : 'none';
     $('#opts').innerHTML = shuffle(q.options).map(o => `<button class="opt" data-ok="${o.correct ? 1 : 0}">${optHTML(o)}</button>`).join('');
     $('#fb').textContent = ''; $('#fb').className = 'fb'; $('#next').style.display = 'none';
     document.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(b));
-    say(q.audio, 150);
+    say(AUD.q(q), 150);
   }
   function pick(b) {
     if (b.dataset.ok === '1') {
@@ -62,28 +70,32 @@
       document.querySelectorAll('.opt').forEach(x => x.disabled = true);
       if (firstTry) stars++;
       $('#stars').innerHTML = qs.map((_, i) => i < stars ? '<b>★</b>' : '★').join('');
-      const k = qi % 2; $('#fb').textContent = k ? 'শাবাশ! খুব সুন্দর!' : 'মাশাআল্লাহ! একদম ঠিক!'; $('#fb').className = 'fb ok';
-      say(L.shared + (k ? 'ok2.mp3' : 'ok1.mp3'), 350);
+      const k = qi % 2; $('#fb').textContent = T(k ? 'শাবাশ! খুব সুন্দর!' : 'মাশাআল্লাহ! একদম ঠিক!'); $('#fb').className = 'fb ok';
+      say(k ? AUD.ok2 : AUD.ok1, 350);
       $('#next').style.display = 'block';
     } else {
       firstTry = false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); tone('no');
-      $('#fb').textContent = 'হয়নি, আবার চেষ্টা করো।'; $('#fb').className = 'fb no';
-      say(L.shared + 'no.mp3', 250);
+      $('#fb').textContent = T('হয়নি, আবার চেষ্টা করো।'); $('#fb').className = 'fb no';
+      say(AUD.no, 250);
     }
   }
   $('#next').onclick = () => { qi++; qi < qs.length ? show() : finish(); };
   function finish() {
-    tone('end'); say(L.shared + 'end.mp3', 500);
+    tone('end'); say(AUD.end, 500);
     $('#quiz').innerHTML = `<div class="done"><div class="st">${'★'.repeat(stars)}<span style="color:#ddd">${'★'.repeat(qs.length - stars)}</span></div>
-      <p class="big">মাশাআল্লাহ!</p><p style="font-size:22px;margin:4px 0">তুমি ${qs.length}টার মধ্যে ${stars}টা তারা পেয়েছো</p>
-      <p style="font-size:20px;margin:0;color:#b91c1c">বারাকাল্লাহু ফীকুম</p>
-      <button class="start" id="again" style="margin-top:16px">আবার খেলো</button></div>`;
+      <p class="big">${T('মাশাআল্লাহ!')}</p><p style="font-size:22px;margin:4px 0">${I.en ? `You got ${stars} of ${qs.length} stars` : `তুমি ${qs.length}টার মধ্যে ${stars}টা তারা পেয়েছো`}</p>
+      <p style="font-size:20px;margin:0;color:#b91c1c">${T('বারাকাল্লাহু ফীকুম')}</p>
+      <button class="start" id="again" style="margin-top:16px">${T('আবার খেলো')}</button></div>`;
     $('#again').onclick = () => location.reload();
   }
   $('#go').onclick = () => {
     $('#quiz').style.display = 'block'; $('#go').style.display = 'none'; $('.note').style.display = 'none';
-    tone('ok'); say(L.intro, 300);
-    setTimeout(show, L.introMs || 2600);
+    tone('ok'); say(AUD.intro, 300);
+    if (I.en) {  // English intro length differs: start when it ends (or after 6 s if audio is blocked)
+      let started = false; const go = () => { if (!started) { started = true; show(); } };
+      setTimeout(() => { player.addEventListener('ended', () => setTimeout(go, 300)); player.addEventListener('error', go); }, 350);
+      setTimeout(go, 6000);
+    } else setTimeout(show, L.introMs || 2600);
     $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 }
