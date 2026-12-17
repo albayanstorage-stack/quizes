@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ফাতহাতান: কিডস ৩, অধ্যায় ৬</title>
+<meta name="claude:search" content="A children's Arabic alphabet lesson page for the reading Arabic letters and words with harakat (Qaida): a tutorial video followed by a five-question tap quiz with spoken Bangla prompts, stars and cheerful feedback. Deep maroon and crimson red on white, matching the Al Bayan Institute site. Also called a lesson quiz or QR lesson page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/quiz.css?v=4">
+</head>
+<body>
+<header>
+  <a class="book" href="../" style="text-decoration:none">← কিডস ৩: সব লেসন</a>
+  <h1><span>অধ্যায় ৬: ফাতহাতান</span><span class="ar" style="font-size:34px;direction:rtl;white-space:nowrap">بً تً</span></h1>
+</header>
+<main>
+  <div class="video" id="video"></div>
+  <button class="start" id="go">▶ কুইজ শুরু করো</button>
+  <p class="note">ভিডিও দেখা শেষ হলে কুইজ দাও। প্রতিটি সঠিক উত্তরে একটা তারা ★</p>
+  <section id="quiz">
+    <div class="top"><span class="stars" id="stars"></span><span class="count" id="count"></span></div>
+    <div class="q" id="q"></div>
+    <div class="pic" id="pic"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="next" id="next">পরের প্রশ্ন ➜</button>
+  </section>
+</main>
+<footer>আল বায়ান পাবলিকেশন্স • সংকলক: সাঈদ বিন নূরুজ্জামান মাদানী</footer>
+<script>
+window.LESSON = {
+ "youtube": "",
+ "video": "video.mp4",
+ "shared": "../../assets/a/",
+ "intro": "a/intro.mp3",
+ "introMs": 5364,
+ "questions": [
+  {
+   "text": "কোন হরফে ফাতহাতান আছে?",
+   "options": [
+    {
+     "glyph": "مً",
+     "correct": true
+    },
+    {
+     "glyph": "مٍ"
+    },
+    {
+     "glyph": "مٌ"
+    }
+   ],
+   "audio": "a/q1.mp3"
+  },
+  {
+   "text": "এই চিহ্নটার নাম কী?",
+   "pic": [
+    "تً"
+   ],
+   "options": [
+    {
+     "label": "দাম্মাতান",
+     "small": 1
+    },
+    {
+     "label": "কাসরাতান",
+     "small": 1
+    },
+    {
+     "label": "ফাতহাতান",
+     "small": 1,
+     "correct": true
+    }
+   ],
+   "audio": "a/q2.mp3"
+  },
+  {
+   "text": "এই শব্দের প্রথম হরফ কোনটা?",
+   "pic": [
+    "شَطَطًا"
+   ],
+   "options": [
+    {
+     "glyph": "ي"
+    },
+    {
+     "glyph": "د"
+    },
+    {
+     "glyph": "ش",
+     "correct": true
+    }
+   ],
+   "audio": "a/q3.mp3"
+  },
+  {
+   "text": "এই শব্দে কয়টা হরফ আছে?",
+   "pic": [
+    "حَزَنًا"
+   ],
+   "options": [
+    {
+     "label": "৪",
+     "small": 1,
+     "correct": true
+    },
+    {
+     "label": "২",
+     "small": 1
+    },
+    {
+     "label": "৫",
+     "small": 1
+    }
+   ],
+   "audio": "a/q4.mp3"
+  },
+  {
+   "text": "আরবি শব্দ পড়া শুরু হয় কোন দিক থেকে?",
+   "options": [
+    {
+     "arrow": "left",
+     "label": "ডান দিক থেকে",
+     "correct": true
+    },
+    {
+     "arrow": "right",
+     "label": "বাম দিক থেকে"
+    }
+   ],
+   "audio": "a/q5.mp3"
+  }
+ ]
+};
+{
+  const L = window.LESSON, v = document.getElementById('video');
+  v.innerHTML = L.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
+    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
+}
+</script>
+<script src="../../assets/quiz.js?v=2"></script>
+</body>
+</html>
