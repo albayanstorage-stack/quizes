@@ -273,6 +273,8 @@ window.EN = {
 "হা-এর শুরুর রূপ কোনটা?": "Which is the beginning form of Ha?",
 "ইয়া-এর মাঝের রূপ কোনটা?": "Which is the middle form of Ya?",
 "ইয়া-এর শেষের রূপ কোনটা?": "Which is the end form of Ya?",
+"বা আর আলিফ মিলে কোন শব্দ হয়?": "What word do Ba and Alif make?",
+"শীন আর লাম মিলে কোন শব্দ হয়?": "What word do Sheen and Lam make?",
 "কোন হরফে ফাতহা আছে?": "Which letter has Fatha?",
 "কাসরা": "Kasra",
 "দাম্মা": "Damma",
