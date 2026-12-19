@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কিডস ৪: সব লেসন</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/quiz.css?v=4">
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.list a,.list span.off{display:flex;flex-direction:column;align-items:center;background:#fff;border:1.5px solid #e6e2e2;box-shadow:0 2px 10px #0000000f;border-radius:20px;padding:10px 6px;text-decoration:none;color:var(--green);font-weight:700;text-align:center;line-height:1.3}
+.list .g{display:flex;align-items:center;justify-content:center;height:108px;padding-bottom:28px;margin:4px 0 6px;font-size:56px;line-height:1;color:var(--green2)}
+.list .g.ar{font-size:60px}
+.list .n{font-size:14px;background:var(--green);color:#fff;border-radius:99px;padding:0 10px}
+.list span.off{opacity:.45;border-color:#e5e7eb}
+.list small{font-weight:500;color:var(--muted)}
+.intro{text-align:center;margin:6px 0 16px;font-size:18px}
+.list a{transition:border-color .15s,box-shadow .15s,transform .15s}.list a:hover{border-color:var(--green);box-shadow:0 6px 18px #b7202f22;transform:translateY(-2px)}
+</style>
+</head>
+<body>
+<header><span class="book">কায়েদাতুল বায়ান</span><h1>কিডস ৪: সব লেসন</h1></header>
+<main>
+<p class="intro">লেসনে চাপ দাও: ওপরে ভিডিও, নিচে কুইজ।</p>
+<div class="list" id="list"></div>
+</main>
+<footer>আল বায়ান পাবলিকেশন্স • সংকলক: সাঈদ বিন নূরুজ্জামান মাদানী</footer>
+<script src="../assets/books.js?v=2"></script>
+<script>
+{
+  const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  document.getElementById('list').innerHTML = BOOKS.k4.lessons.map(([n, name, g, ready]) => {
+    const inner = `<span class="n">অধ্যায় ${bn(Math.min(+n, 4))}</span><span class="g ar" style="font-size:${g.length > 5 ? 27 : 40}px;direction:rtl;white-space:nowrap;line-height:1.6">${g || '۞'}</span>${name}${ready ? '' : '<small>শীঘ্রই আসছে</small>'}`;
+    return ready ? `<a href="${n}/">${inner}</a>` : `<span class="off">${inner}</span>`;
+  }).join('');
+}
+</script>
+<script src="../assets/en.js?v=1"></script>
+<script src="../assets/i18n.js?v=1"></script>
+</body>
+</html>
