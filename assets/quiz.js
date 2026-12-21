@@ -34,10 +34,37 @@
       });
     } catch (e) {}
   }
-  let player = new Audio();
-  function say(src, delay = 0) {
-    if (!src) return;
-    setTimeout(() => { try { player.pause(); player = new Audio(src); player.play().catch(() => {}); } catch (e) {} }, delay);
+  // Voice clips: all downloaded when the page opens and decoded once the quiz starts (that tap also unlocks
+  // sound on phones), so each clip plays at once. Falls back to a plain <audio> element if Web Audio fails.
+  const clips = {}, bufs = {};
+  const allSrc = () => [AUD.intro, AUD.ok1, AUD.ok2, AUD.no, AUD.end, ...L.questions.map(AUD.q)].filter(Boolean);
+  allSrc().forEach(src => { clips[src] = fetch(src).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).catch(() => null); });
+  function getAC() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
+  function decode(src) {
+    if (!bufs[src]) bufs[src] = (clips[src] || Promise.resolve(null)).then(ab => ab && getAC() ? new Promise((ok, no) => ac.decodeAudioData(ab.slice(0), ok, no)) : null).catch(() => null);
+    return bufs[src];
+  }
+  let cur = null, curEl = null, sayId = 0;
+  function stopVoice() { try { cur && cur.stop(); } catch (e) {} cur = null; try { curEl && curEl.pause(); } catch (e) {} curEl = null; }
+  // play one clip after `delay` ms; onEnd runs when it finishes (or fails)
+  function say(src, delay = 0, onEnd) {
+    if (!src) { onEnd && onEnd(); return; }
+    const id = ++sayId, t0 = Date.now();
+    decode(src).then(buf => {
+      setTimeout(() => {
+        if (id !== sayId) return;
+        stopVoice();
+        if (buf) {
+          const n = ac.createBufferSource(); n.buffer = buf; n.connect(ac.destination);
+          n.onended = () => { if (cur === n) { cur = null; onEnd && onEnd(); } };
+          cur = n; n.start();
+        } else {
+          const el = new Audio(src); curEl = el;
+          el.onended = el.onerror = () => onEnd && onEnd();
+          el.play().catch(() => onEnd && onEnd());
+        }
+      }, Math.max(0, delay - (Date.now() - t0)));
+    });
   }
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let qi = 0, stars = 0, firstTry = true;
@@ -90,12 +117,12 @@
   }
   $('#go').onclick = () => {
     $('#quiz').style.display = 'block'; $('#go').style.display = 'none'; $('.note').style.display = 'none';
-    tone('ok'); say(AUD.intro, 300);
-    if (I.en) {  // English intro length differs: start when it ends (or after 6 s if audio is blocked)
-      let started = false; const go = () => { if (!started) { started = true; show(); } };
-      setTimeout(() => { player.addEventListener('ended', () => setTimeout(go, 300)); player.addEventListener('error', go); }, 350);
-      setTimeout(go, 6000);
-    } else setTimeout(show, L.introMs || 2600);
+    getAC(); allSrc().forEach(decode);   // inside the tap: unlock sound and decode every clip
+    tone('ok');
+    // first question starts when the intro ends (or after 8 s if sound is blocked)
+    let started = false; const go = () => { if (!started) { started = true; show(); } };
+    say(AUD.intro, 300, () => setTimeout(go, 250));
+    setTimeout(go, 8000);
     $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 }
