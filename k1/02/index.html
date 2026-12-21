@@ -30,32 +30,17 @@
 <footer>আল বায়ান পাবলিকেশন্স • সংকলক: সাঈদ বিন নূরুজ্জামান মাদানী</footer>
 <script>
 window.LESSON = {
-  youtube: '',            // YouTube video id, filled in after upload
-  video: 'video.mp4',     // local file used until then
-  shared: '../../assets/a/',
-  intro: 'a/intro.mp3', introMs: 3300,
-  questions: [
-    { text: 'আলিফ কোনটা? আলিফের ওপর ট্যাপ করো।', audio: 'a/q1.mp3',
-      options: [{ glyph: 'ا', correct: true }, { glyph: 'ب' }, { glyph: 'ت' }] },
-    { text: 'আলিফ লিখতে হয় কোন দিকে?', audio: 'a/q2.mp3',
-      options: [{ arrow: 'down', label: 'ওপর থেকে নিচে', correct: true }, { arrow: 'up', label: 'নিচ থেকে ওপরে' }] },
-    { text: 'আরবি লেখা শুরু হয় কোন দিক থেকে?', audio: 'a/q3.mp3',
-      options: [{ arrow: 'left', label: 'ডান দিক থেকে', correct: true }, { arrow: 'right', label: 'বাম দিক থেকে' }] },
-    { text: 'কোন আলিফটা ঠিকভাবে দাঁড়িয়ে আছে?', audio: 'a/q4.mp3',
-      options: [{ glyph: 'ا', correct: true }, { glyph: 'ا', rot: 90 }] },
-    { text: 'এখানে কয়টা আলিফ আছে? গুনে দেখো।', audio: 'a/q5.mp3', pic: ['ا', 'ب', 'ا', 'ت', 'ا'],
-      options: [{ label: '২' }, { label: '৩', correct: true }, { label: '৪' }] }
-  ]
+ "youtube": "",
+ "video": "video.enc",
+ "shared": "../../assets/a/",
+ "intro": "a/intro.mp3",
+ "introMs": 3300,
+ "qenc": "1lOFcdM65eYivpQDtNSR+MeilEywXsjRWkujHMAkjpBaeoZzeBtfNwyCk/zW01MHr8Gn9NyBu7bSGTPVHPy22mwXhxyRTKqGakYSRFagK1raZJjmkluiI49fGrOMoZuP7zKlKgE2ITfXTQ695vMYz6d85CNkOToVHSRoBhjEJPqy8xWnVx1RALZu5ETQrNZTfhwtgYUG5KSUgaYmmxAnn+QxDtm0Kpsfz258ybCe1Vt9+Z/LHnF1mt3b+N1VkTwCdnmIcF78lUgXhqu9KjDRNmGjTw7ycnJKNUtYeNXXoc9Csgf29PklPlRpcLRkuFXv1nJTkXRu35UvLaw5uuNVNb8c9+rt1kkd1cQR13nO+bAjk4JLLt4S7/3/NPUgwP5UytHRC9efx5cVoQv4xh9BF2f9hv7SH5lop2IpEOaPGxsHIq5fR82Gv5Aqsuwg2l+Sur3VRffGs6IE58X6iPnXVf5d22ubzX09bxCv40UPkCQEzCDst1djKCAd0ntjlodDCXSd/57qr37k8R+yC25luFYhkE+3m8P/D1e/qr2N5U3rkQ9aeLBxxp38STNegOpXqBHrujpVvjM6ipFqNWvvoPQmMnrCPMr6eXjJt/LJ7v6jxrI/4EtgfCF4c+96gzTgAKjVpN+Eb/C95kFaMY2Yx4BOfyKLPiXD8uD9oNlY7sClUxCAXXV3bri5ardwc9Lgeribhy22KspeMXsYlKnvvB0d5WGiUyq9yHmFFto1i+wOlte/dFQDByVF4rEMPyCL0KneT804simu1cfI7biIIXNOZDWRZnNqqS/I2yLetkM49KYe1AQzRPRqCuCrdEwmEC2QvrE/MAM0mycsMb+sg2Ig4ON1yymdBim+ihuZJKyKuzAMoxj3xkVHGuSiO+f45LWJWATM+nWhkCzKBn6vA/37n5+8JsaCrLaoTwqA0IUxx08iCPJbgkQaiO21CdGaA8AF7SegZ57i7f0L+zVRBURQBieOsVqUTcHe7wGLgzxNOG7wee/GSU6YZSvp/TsvwR3SWnVRFijHBv/w5N/+/thRbUDFSxQqv9Hj2RdOXCBgbAKY7CvVYOxt/eVzrzmqWHMT8cRAZQVuvA8AkkU7STs9BkfcP0TthfORqpmZx9LXX5O3I4e+Mg8J9iFCnRMCa9sPEWAh9R/3ra1hu49SJFrahTptmB8C649F2x8bGgWOW6cLK1fDj/SMX7nwZkFzBnTi7O8MbUr9BNiKvXWVBFQY4UUOli3IDupZhhqSeJ/GcHK163tzpm59EAnfRwTQCAHQ2V9wG0X+SwPxBjWmriUJ02imLMCmdCuh01KKcpSNdXkRv5WlL9wvOUC55FVFRQH8Pyl+ls2qYA+uv0y4+TsPohLS70yG3EdSqdEHF2uv6T+LZh6AdePv3/FSxLXblp23R0C/XXeMe1tIqyFgF8UZsWtHCjlU/yzxAgtWJlLfFqfOBBe6FoEsCSahJMDYi3lBJGzkbxhBL9yLT0wu7vbcy7F+UTK/xfykWjNrMlcEI9dKQ6jiSDizVI1EWjuyYFt7t8k289TxgJaOnPm9x4p8hqMM4m9TDTilZCHoFabGZcVJln8LHgooa7txOZICSrYSQGqBVA==",
+ "enc": "k1"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>

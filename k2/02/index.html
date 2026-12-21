@@ -31,108 +31,16 @@
 <script>
 window.LESSON = {
  "youtube": "",
- "video": "video.mp4",
+ "video": "video.enc",
  "shared": "../../assets/a/",
  "intro": "a/intro.mp3",
  "introMs": 4980,
- "questions": [
-  {
-   "text": "বা-এর শুরুর রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "‍ب‍"
-    },
-    {
-     "glyph": "‍ب"
-    },
-    {
-     "glyph": "ب‍",
-     "correct": true
-    }
-   ],
-   "audio": "a/q1.mp3"
-  },
-  {
-   "text": "তা-এর মাঝের রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "ت‍"
-    },
-    {
-     "glyph": "‍ت"
-    },
-    {
-     "glyph": "‍ت‍",
-     "correct": true
-    }
-   ],
-   "audio": "a/q2.mp3"
-  },
-  {
-   "text": "ছা-এর শেষের রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "‍ث",
-     "correct": true
-    },
-    {
-     "glyph": "ث‍"
-    },
-    {
-     "glyph": "‍ث‍"
-    }
-   ],
-   "audio": "a/q3.mp3"
-  },
-  {
-   "text": "এই হরফটার নাম কী?",
-   "pic": [
-    "ا"
-   ],
-   "options": [
-    {
-     "label": "আলিফ",
-     "small": 1,
-     "correct": true
-    },
-    {
-     "label": "হা",
-     "small": 1
-    },
-    {
-     "label": "খা",
-     "small": 1
-    }
-   ],
-   "audio": "a/q4.mp3"
-  },
-  {
-   "text": "কোন হরফটা পরের হরফের সাথে জোড়া লাগে না?",
-   "options": [
-    {
-     "glyph": "ا",
-     "correct": true
-    },
-    {
-     "glyph": "س"
-    },
-    {
-     "glyph": "ف"
-    }
-   ],
-   "audio": "a/q5.mp3"
-  }
- ]
+ "qenc": "Fi5+rUbhRvkN2GEZH9tONhBF7IzyLkwH1WBOJMj4oetFnqFZDxGlKNMr7VrETzxQyCg4FV42AOgMMg0EBQjbufufAG0iZfrTAsnxVYtzKda8zwLSBcqhGeIUuyrdbZR0iLRp3KsqGT4iY6yvwqTaTVCnp/MRwsYwe35joqARmA0iwaa8jslsYjUZsXkVlkGCjT3fqzmEDDLqnY5MYHgHknWFZUXDuTwwuXHHLPcITEt2binUZerza92cPs41VpSOiYGCdEB0yeVgfGRJtkVZKHNGKwmb2/vu4WmNUD40dJ/BDIMVMfJ04YdNTwE3aK540Ey2QWfjjmcXafYwzwORx6bDa/0gmfi/xXnLwd2rLlQG9X5kdnx/3CI00EVjQtxCkLPmQmq5iYclJ2z9qo6JTrAIN+FUGA3cYmwX/YZ4qZdwP1Ua05eRz0Axdcu5ZBgbDmm+E8lPOZgzz2kE0zckCUh6GCYJ6tqnb6fa1EzC3g5jCOZZwhil5lQQuivp6eprrXlIccwttwSjMDbXCDpe5Dx+zGk+POhx98vl2TCDMYE++q/zpfJDcBFw/kVPZKaDHXUWQm15v2NY3kU/tPEzPgGKc0Xg1EQL9vxzPPfsJX1Niv4A3jZlryEYLtIrRXJpdiTbz3GeoOwYdN0+85eljQkxQPrVPtyfsc/WqBdIIzFopj0Xo4czxrDktDW0pb98xx1sK29XchP3EeaCVHjtjAL/fvwHT0SFMwwDaSuyCIZCgJfGsXZy+7piV+867IQ0flc7bKq6EChUaLsojtS9tylAVLyH9r/4vcQkaNBAIRLI1HHXVIJpJWwXVCyz+Ouhlx8WvDTzmNdL06JiWH++G46gkF3HzKG+vaa+LdEhGu0JHBavChoGUMVKbjW0jbFX02kmXc905A4/13X6+WhNgdq1LErAtJ/W/NxbXvM/dKdlxuAjIdqZGjUS6MPGMk9lWzBKSt161iFFFfxRUI6JWoQo4vlGuBmrkuT4nykE2Td05Ei78czB/Uzd+ddroqVmaZksG5glyWXATVNVtyINWDxOdTgZ0At28E89COpjOZ7Vsg/zT5dfmPydXcsCDjmpJrWdaMK6UtnYqlgA6/chNCALTUcwAeH/zWhh2UzyL2j4ig7QkeWihtV5cCOa4aHLr7Ma27vf/yIGBLeN+7uGRRBFDdyj7dQxCCa0nb35roUDhNkFScsDf66jZ2ZC8UX/qwj/5+0SeyqOuMQQKP/jDo+9hHykPdsAUPa1+jihtTZN+yVf51XtS3TOwa6VfLjfSZ7bzFFbHWwar2jmV6twCP+U16bKhIBeDZRQIftwLHQNkyd3d5IN40RbHVyyeC7bnRqCe0goALoeLs54k9mrp2a1+mw=",
+ "enc": "k2"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>
