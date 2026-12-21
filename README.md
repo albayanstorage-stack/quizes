@@ -8,3 +8,5 @@ Each lesson has a page at `k<book>/<lesson>/` (for example `k1/02/` = Kids 1, le
 - `qr/`: QR code images for the book
 
 Hosted free with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`).
+
+Lessons are locked to book buyers: `assets/lock.js` asks for the access code printed with the book and gets the book key from the order Sheet's Apps Script.
