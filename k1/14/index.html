@@ -31,115 +31,16 @@
 <script>
 window.LESSON = {
  "youtube": "",
- "video": "video.mp4",
+ "video": "video.enc",
  "shared": "../../assets/a/",
  "intro": "a/intro.mp3",
  "introMs": 3300,
- "questions": [
-  {
-   "text": "শীন কোনটা? শীন-এর ওপর ট্যাপ করো।",
-   "options": [
-    {
-     "glyph": "ش",
-     "correct": true
-    },
-    {
-     "glyph": "س"
-    },
-    {
-     "glyph": "ث"
-    }
-   ],
-   "audio": "a/q1.mp3"
-  },
-  {
-   "text": "শীন-এর কয়টা নুকতা?",
-   "options": [
-    {
-     "label": "১",
-     "correct": false
-    },
-    {
-     "label": "২",
-     "correct": false
-    },
-    {
-     "label": "৩",
-     "correct": true
-    }
-   ],
-   "audio": "a/q2.mp3"
-  },
-  {
-   "text": "শীন-এর নুকতা কোথায়?",
-   "options": [
-    {
-     "label": "ওপরে",
-     "small": true,
-     "correct": true
-    },
-    {
-     "label": "নিচে",
-     "small": true,
-     "correct": false
-    }
-   ],
-   "audio": "a/q3.mp3"
-  },
-  {
-   "text": "কোন শীন হরফটা ঠিকভাবে লেখা?",
-   "options": [
-    {
-     "glyph": "ش",
-     "correct": true
-    },
-    {
-     "glyph": "ش",
-     "rot": 90
-    },
-    {
-     "glyph": "ش",
-     "rot": -90
-    }
-   ],
-   "audio": "a/q4.mp3"
-  },
-  {
-   "text": "এখানে কয়টা শীন আছে? গুনে দেখো।",
-   "pic": [
-    "ش",
-    "ض",
-    "ض",
-    "ش",
-    "ض"
-   ],
-   "options": [
-    {
-     "label": "১",
-     "correct": false
-    },
-    {
-     "label": "২",
-     "correct": true
-    },
-    {
-     "label": "৩",
-     "correct": false
-    }
-   ],
-   "audio": "a/q5.mp3"
-  }
- ]
+ "qenc": "vnb7fasJsTEWQwFtjVxddyPkMmsn+HoKf8JZAHyqUyghDyWxeARm63fbveYKEfgoaH3QaarU6oKjeTTjrcBffpzFbUCe3eG87iLBYoq7AuAYn+xCz1pHjaVvtL8OpQ9AgGZhTasd3jF/pTxE229eMYVcIzzl3Lj4y/z4uaaKrCj/xTllsE6ttHzb/lG2IOZPmbxy2CZMvbGJHHOjaKy3KrkGtkWA6FCBX0xFJfApFCPmNJLl1uXOw7zp/01VKpi4E29hYXHU/MDTBB0Ro7QE6ckBj4UO5fXoJN+dc+fLolm/PiEhsStbYLSRn5f7Whk9uTVKD53r2mhOCZJyYattmggYCpLHv0Td4/rqB52Hj7aENYdpGMBdqZ44tnQ/jHNGoYMNV8M1Z1LbxFFo9HZdNfEXEMY07T7pWfovBZfZLeCcRMyb7yOS44kWIC91aNJpyffRVo9LaCIqVcx4G0lQpaD8yijnbSDOlQ+KFfr9Y1TlcTMazHjnelv8+h8IFSaltUC6Xb6j30YPKxN4u2Vgi9xPcS41tJ3K4ofvommf8tGfoGFeO/t1aUUuU8a3FuCoIuvgcNatm5QXq2DhJsvE+xUws/bBlkCHz/2jfeL+1yhLiBnxla29emJqkd0cnNGzzB272GtmrS2j7H2GZ7qanOi0Qe9mfkwA3EYk9w6jFyfKYWGSJgLcmIp5dMlc7b05Wv7PewnB7dx87Hb0x8oposmlKmXJQnfcG32X4ZQKRujBwHo66halYOGjCmcYOulOvmGpTtE6ELE5EKVbSPjpsyE90SD03XFogdaQZ5PW9O7erJiq4kaIAw1MT4iOELcXmr35wdD0v8Z2sKBs6NX+T8jxgL2W6Uhr6L5yIfaPC/9/yeSoLcoDI4QoMGyf9vwxfPp69O+29SnNfVPyVRysHyvrphdQbfo6HHQ5NnB7YxvlF4bs5jx0mdh6FvtKGWYB5fkrsMFRvvZuNYgFjOC31mM3Xb1aEZRjs9p35uv2BBxbKHDOgCjs+MwAFsRSGp2c6BF04N2h7gegc+MDXUpMZKwSmTDJ87uzzl3gv2fRd2U9kdzh+UvhmUcL4kUP6Hy+z6SBqMM9SOGp5vZR3FJAzgTR40HjGGoP3MMlV4hUcYKmvKhCPmVzzU3jWzsvosIfplZiEMbBl8TTP1Ni6KK6RfUYHWc0fNaYZ+B/uEZtWDLuoesCKLe+DphDk7M0r6OPj3MEvRIjRmcaqZGsaDuNCE9hDzKPlIiPEBJvivHpfJBOQ1gwRX/iCdA/PBk28VNnwTXls+EGAwwLYWI2wOF+P2G9moHN8wmxZgZMW/P2vHvh9J0yz5KuBtdJqbduij4T3/OJUO5ztSaBfAvNrbSLuWS4L4Q/5MHqzbNcoLfrotQPnTEvc7f8Bwa3pE4U1x3qQrgHJTqrwjFxAblWCqaXj0QBAk2JT0856DK7qrerJv6QwTACTrImxpHgLSROs67gLDol+VGJ+QZhtBfE6dB1NjuzHd2Q/jtmZg8dRwZd",
+ "enc": "k1"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>

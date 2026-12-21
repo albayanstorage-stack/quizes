@@ -31,102 +31,16 @@
 <script>
 window.LESSON = {
  "youtube": "",
- "video": "video.mp4",
+ "video": "video.enc",
  "shared": "../../assets/a/",
  "intro": "a/intro.mp3",
  "introMs": 4980,
- "questions": [
-  {
-   "text": "দাল-এর শুরুর রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "‍د"
-    },
-    {
-     "glyph": "‍د"
-    },
-    {
-     "glyph": "د",
-     "correct": true
-    }
-   ],
-   "audio": "a/q1.mp3"
-  },
-  {
-   "text": "যাল-এর শেষের রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "ذ"
-    },
-    {
-     "glyph": "‍ذ",
-     "correct": true
-    }
-   ],
-   "audio": "a/q2.mp3"
-  },
-  {
-   "text": "রা-এর শেষের রূপ কোনটা?",
-   "options": [
-    {
-     "glyph": "‍ر",
-     "correct": true
-    },
-    {
-     "glyph": "ر"
-    }
-   ],
-   "audio": "a/q3.mp3"
-  },
-  {
-   "text": "এই হরফটার নাম কী?",
-   "pic": [
-    "ز"
-   ],
-   "options": [
-    {
-     "label": "যা",
-     "small": 1,
-     "correct": true
-    },
-    {
-     "label": "সীন",
-     "small": 1
-    },
-    {
-     "label": "সোয়াদ",
-     "small": 1
-    }
-   ],
-   "audio": "a/q4.mp3"
-  },
-  {
-   "text": "কোন হরফটা পরের হরফের সাথে জোড়া লাগে না?",
-   "options": [
-    {
-     "glyph": "د",
-     "correct": true
-    },
-    {
-     "glyph": "ت"
-    },
-    {
-     "glyph": "ل"
-    }
-   ],
-   "audio": "a/q5.mp3"
-  }
- ]
+ "qenc": "PvE17ALXZ4pvpvQfEEYXZ1mpluLkSTMDnr2hdOd92tzFPD9ZlhLHBtVvcEZ64p/S3I5Qlbqpnawq7ktjuZHuSFrRn0xoyFjcbhFRWj90aEViqUjp8ANFxDKQaveyDLr+wJNMyYZcjp4qF8p+8orAPUlNpPGaF5A4YOlKOfqljvu++cwoZxCqF2ceq3K58NZHZKVzq0XwcCKHMe+VhsPcMBjO9BDJVNlX4Hq5K1jtj5oCwp25Ez5Li82+/F2zU42pjbAN/64nr0T0Iy8H59bN5lZrlzgedDFirufXo8m/F478mObn3jycKzGwhYk/QAYn9t4f9GHkI3yG4yxJwJ6j134wP1luidL93iXAYX7yBU/sE2kUqyrZpkkcuzLyrB4BMoycppk/q47YhwheuEqUhdTG5kPGQR/IFFfa4n6zDL0Rz/XhAzGpkRSsjCo6DbIekWK82xtvqRvWLVKE3XEHn3GEvq1CLsJSFldbQfaOOtapaVo/xn+iyx7NYmrz6ugFsvEAaalpsmpLUgKywzS1qsYBWEUsTPQwKtDgrgDdzcS3khCsn6mJ1qzIiEs0lEWOmBL39seFleSQiNCSAJZC1m5DrQ0B8rWN6fD7sbepvPIxXLPB5BzPTTXQUJ81HqXdrmkeCCtsdKfdRfMrUgIrHf4Y+AhKdcl7YjeLddf81jBy9k9nXrgKC8TQ3LgpcTvbkKUt8ti7MKsllm5ieNGTsN0a+ZRGNVE8s2Ymi96XOiKR4qQjrBoWKIAigrtoFPg8utzciarU0xTlFZgmW9V6ekS3SWEstyjhn0f0RIG5Dh6khPBG47RpC1DiV/oTao7go4CmuxBlpYbYPW8zYfsUDRc8UqG1fdno27/NdXuTZCioiyrSeDDGn43ncBs3mPHv7/M/Xp21ZyTKbfk7UKlTs5mLDU0gGlAMflDmWHcqEe5oU/btJJNaE2mFdSvup5rdeuPkreYAJBKWk1MQusDwUrLqiS9YM9Q7IHCk7jLZ/tdYKZXEPDUevfzmThnE7g8Ftv/klWKMm4VsFRAc6AQmghFnLA5tBnkXVE+Cn7G1SGhhfTpN8QyppngB5fX1VegeW4eSlwndMJYrcYQdjcqHTaARyIg8hGV3T4YxxTEWNtq+mJ1aAaVa+cityMVTieo9cX+xwO0GMUVhW/q3IkM7VrKjqR0wjH933+XejN0sRdJewRj6CsEW3vy0irhQ53ajMDejQnvF2BYpEKN3xK5hMcU0tLWotrhm5jkn5Qg1Ab0nco2nPRx+BP8X074ElpXt+bbdMXWUnjrUjlSafY5AhYn5agT/N4CIPA==",
+ "enc": "k2"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>

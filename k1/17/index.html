@@ -31,111 +31,16 @@
 <script>
 window.LESSON = {
  "youtube": "",
- "video": "video.mp4",
+ "video": "video.enc",
  "shared": "../../assets/a/",
  "intro": "a/intro.mp3",
  "introMs": 3300,
- "questions": [
-  {
-   "text": "ত্বোয়া কোনটা? ত্বোয়া-এর ওপর ট্যাপ করো।",
-   "options": [
-    {
-     "glyph": "ط",
-     "correct": true
-    },
-    {
-     "glyph": "ظ"
-    },
-    {
-     "glyph": "ص"
-    }
-   ],
-   "audio": "a/q1.mp3"
-  },
-  {
-   "text": "ত্বোয়া-এর কি কোনো নুকতা আছে?",
-   "options": [
-    {
-     "label": "নুকতা নেই",
-     "small": true,
-     "correct": true
-    },
-    {
-     "label": "একটা নুকতা",
-     "small": true
-    }
-   ],
-   "audio": "a/q2.mp3"
-  },
-  {
-   "text": "আরবি লেখা শুরু হয় কোন দিক থেকে?",
-   "options": [
-    {
-     "arrow": "left",
-     "label": "ডান দিক থেকে",
-     "correct": true
-    },
-    {
-     "arrow": "right",
-     "label": "বাম দিক থেকে"
-    }
-   ],
-   "audio": "a/q3.mp3"
-  },
-  {
-   "text": "কোন ত্বোয়া হরফটা ঠিকভাবে লেখা?",
-   "options": [
-    {
-     "glyph": "ط",
-     "correct": true
-    },
-    {
-     "glyph": "ط",
-     "rot": 90
-    },
-    {
-     "glyph": "ط",
-     "rot": -90
-    }
-   ],
-   "audio": "a/q4.mp3"
-  },
-  {
-   "text": "এখানে কয়টা ত্বোয়া আছে? গুনে দেখো।",
-   "pic": [
-    "ط",
-    "ط",
-    "ط",
-    "ص",
-    "ط"
-   ],
-   "options": [
-    {
-     "label": "৩",
-     "correct": false
-    },
-    {
-     "label": "৪",
-     "correct": true
-    },
-    {
-     "label": "৫",
-     "correct": false
-    }
-   ],
-   "audio": "a/q5.mp3"
-  }
- ]
+ "qenc": "bfPR6kwKfGIpnW4lXJe4XPEQB6mSgLkl+6cASdWZrKhXgbgiUhHqQKJuD+Bu9fr7TX0paM4wpVaEaa49ifX8pTVkceCmb1+lCD8+ZbNwAd+VGS5ghnjRjNRfHBpsPisipxHi2345nQftgAVie97qKFzJm++rLTzPJAVvmxCSF9OLGm92dSPStItFxfSuzdTFgrIzwDQGZLfP4gvNV54uKwfLf+h0gk4EqoS47C3XTfPuaqNeLUJIDbTx1xvda9aKyJLOcSmzd8rP36BbiAX+iMPKqxKi0lIu6fZcB3pOfIT3by5cJySZ3tYBIL231HxS+Jhx6RazHzuYf3Zu5lhgFAwLKs/lnDNakFzDc9u8LytfOlS3z+VXQHb2hQqqzN9FjDZcREwDX9ZZNN93r7PWhoZun5gCwOXFvQJ8Dy1D1nDcq6MH3Fy3FlkCfe1F6NvURrk+cw2jtdCrysqha5MBCBIfckzgOTb5Z46AyaLUN+o0f5QFsM/litLfyWcAVy2fyHXcqSgIOmJFf8ztuK0L7a8+EEI2ex/hXe9gYodCSReeEJCxmUEmPGFkU13D81OUWWrpePL2FmBjUWA0bAHdmjza3wmouHJWjnIx8YMqXAnSW5r2KQqBQe3Jf8VpLm4KWrWcfadWToqWfGLeYNSU4c6GF9HQDH0buIGEF1hiOH0Ji/5hQPXOlSoV/yI5TXIGl4+v4WSxbubiZmFNyf6h0CICd+cvSoE1WCT4OcQNSWcpS8jdQ+81cKWAJfQziChz18Qmj5UIbqBd11mq+t8o5UfsSmeuwXxpS2u04905HF5TqyO+AgeFok1Rw1NH4C1/MBL+khoiY553MmGbf1se+a8AiZ+WKD6YeDJrHMuGMDP1jogiAQyjJ8lcfEoFZ7k3TNzjcOL/aF0yQwFgBSq5yF3A4iLZ0DwOhIQbtqGUYUnasIo/mjRQhF/OTVlYZIAkT474qYNb3fwCnTgwkls86DyLdGaxRFoCMrvcnm4G/F8xnUKeUX5lf3+xKr+h6nBLUkcm3sxdjAxgpQjhSjxOky9jU3PbfmXNJ5aU7k6io94Gw/88BFzaKBr6Bix0f2+sFUujpDIp0AGCCLCOClChZwEHtd0dL8xkJ2ILucBTUSf6EsQguqHkixzpRoFwajmLQc2o1NyFeb4b/vWj0/IiDPfOqA+O5nfzt2wXBRarJFnoDusZt3Q+XFhH75etJOzXN0G3j348YvXjlOvGZpU37R2hPtgl5v+pZfASy5rmFbBteUbSXHN+gobXMqnEAVwGDW06VlLgRZCRqOX/8GN4XQDRwj7MQ19+i3d4xpq7zeBhPRONxDyKb+bxTQLerQoCFfSGgb/wgM7dTGBNiCuqfzQ8Cyrh/2t/4L2fJ+pmPrcOSPZY2UrMwPYrRdQz7qXcdWoOHNOYCVT6y/irHCPB42cpZIoqfbMDQxd+FbqH+D4sxRFPudrPHLR3ZsvYk3sz5zgJaORR6d7AgbLhhKXHF1cWTeU17eeHal6Yq9dZQfOIUj3KR3iYwMSy4eXHVve3JoDwSZ7Sv6J+5Iv1sEiymozjvwFXwPblGq2uJhv/PdT6mmu9nBLhS1jE9+gJ9k8JfzicGCHmdH0yiLlQ8TLe92EqRzLsC6F8dgfh9Xg9XGKXEymmvS6PbvRkO/okaQ/3oO40+Of3WqWJ3kPdm5wnAp4RIOvFTBumAbKN33UfzzQjbziSzOUnDw==",
+ "enc": "k1"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>

@@ -31,111 +31,16 @@
 <script>
 window.LESSON = {
  "youtube": "",
- "video": "video.mp4",
+ "video": "video.enc",
  "shared": "../../assets/a/",
  "intro": "a/intro.mp3",
  "introMs": 3300,
- "questions": [
-  {
-   "text": "সীন কোনটা? সীন-এর ওপর ট্যাপ করো।",
-   "options": [
-    {
-     "glyph": "س",
-     "correct": true
-    },
-    {
-     "glyph": "ش"
-    },
-    {
-     "glyph": "ص"
-    }
-   ],
-   "audio": "a/q1.mp3"
-  },
-  {
-   "text": "সীন-এর কি কোনো নুকতা আছে?",
-   "options": [
-    {
-     "label": "নুকতা নেই",
-     "small": true,
-     "correct": true
-    },
-    {
-     "label": "একটা নুকতা",
-     "small": true
-    }
-   ],
-   "audio": "a/q2.mp3"
-  },
-  {
-   "text": "আরবি লেখা শুরু হয় কোন দিক থেকে?",
-   "options": [
-    {
-     "arrow": "left",
-     "label": "ডান দিক থেকে",
-     "correct": true
-    },
-    {
-     "arrow": "right",
-     "label": "বাম দিক থেকে"
-    }
-   ],
-   "audio": "a/q3.mp3"
-  },
-  {
-   "text": "কোন সীন হরফটা ঠিকভাবে লেখা?",
-   "options": [
-    {
-     "glyph": "س",
-     "correct": true
-    },
-    {
-     "glyph": "س",
-     "rot": 90
-    },
-    {
-     "glyph": "س",
-     "rot": -90
-    }
-   ],
-   "audio": "a/q4.mp3"
-  },
-  {
-   "text": "এখানে কয়টা সীন আছে? গুনে দেখো।",
-   "pic": [
-    "ص",
-    "س",
-    "س",
-    "ب",
-    "س"
-   ],
-   "options": [
-    {
-     "label": "২",
-     "correct": false
-    },
-    {
-     "label": "৩",
-     "correct": true
-    },
-    {
-     "label": "৪",
-     "correct": false
-    }
-   ],
-   "audio": "a/q5.mp3"
-  }
- ]
+ "qenc": "sP3Ngg2TVA4gT+ktJrX5TkZZXU04M6N38Zibcm3++NH2u0iaR86PPit4YtWI31dVg+2kIJ1KblAmO18vQPdgvT/Ad2g+rpaMoUFkbBxOmq27GMwL38kBEyWcffCLYfCwGy2hwqZPAaTwbhkWyN5/LJ1ezZBPlWJQZ3hbtLweM7DOSHy3qAmRimccvmsyXYMTBGsA4g8XDvQA//IqNmtdDdNCkEqQtqc/4FblSJW3/sgNCJ9rMuKJYxlVVzsJ3hbo2V0aGp+Ga9WFMDOsTJRSXT1mW5kfLk8qfVspRN7DCaVoZg/bPSmjGTHtDRA8TbLZBeBcEz4/afH5EtLH5scldHXn4z4rGqLryxyFY9b7V7/If6zsUAIduI2/ukqjZKKqKsbEEIVQ7DlFfXtTSv1AU+xgNZLH+HYUDuzZjlw2hRGR+JZV64c2sQORRCR0slWfvMNGNm24utrLgEnMPdTWVpP718Q+G10a4haDqtsEVMHxM+0pJiC0QKhdDAU2RDEAUKDSs4LRVKRp0MRbi+YyX3mMt6MpJHZcbKAC2HE70XmbD+xOLjfYY+2bQDcxY9D33TZqeZr/ZTda0m08CGTDb3yv4LpTaBeIo6tqBvDe51kwiIdemWTY2CM9D7lXteO6pnccib0FhGBqudKXICeRZJ0eWHWaYMSgWhVTmKwH7EfP3YN7m32qxlXRU/LgBkUqVD5xDpPiGLFe0xHNuy2/VQHqkagUIqVdsuJKZDwnAjyRtSH2TiR0nHT5jIXgQVqVwxcc2zNL4Qnvt7tv0pwrBRSj3lW2Uy3sP+8EUn+TR1gkUqhQ+jzXOPrwy0P0sgP0Mi0cLCk1vv0YBXlWZBUFAtG7EHKjVGbvodcaatCG5m3aKNrw7x6i45Vth4IzACjbXNz9X3TClDVm+S4KcgT3pcJNyWtbcbj0pDw78IqpM2OHNcS9/HaHwv7clRLS0rj7Djo5kRXcDMHd90MV/iAngDZbQeUO0TaHdruoLtKYXIrCn9UtsifKnSrylTT8Al7ul9OdJL/8l2/QJEVxBqJRN6oVAcwplUilCgUW8TTwbG1XCtHPq4LX0BUS7DtdfBXs7VGeKj7KS37lorarPaHxWCRAhsG26P9yU09UW0iFVhh1K+e5FFu5WgCFngIav8ZKx8iET7b0eVX6IvvnH7B0JCeaKRmWnfb5F9zII+F9dOOVvRJqWCpTk+79jAa/dUrpib62KzeFhd081ClA0MCjSbO5rmAfOKGuSDOfJ90rhffiWom5+3lZH822mF1D41LLp+gfpijYxNFnJQ7YMmJLBRruhr+gtp7t8bc//pjzkL9bWdoDFgg8WY+R2EzhlEFv9x00J4O1lMRmuZz4qh+Fm1ekr9ayeclujtLp7Xv4q/NbRupYFjRr13p4Crvjcy0Uxjlp4MnFhmIsBQD+N+62u3EYt/dhZ0ZTGjaRj0ydJ6coJ3ThMRixmniq2vvSSNSuAYpplsIKFNUPG5Z7su9mpY2vQ9BC+LOqhIItx8L62ZC8j6crJFyZG+dxPJpnj4emNrP8JqUDV4ACBoy1ddRMenQYJCqDW3bKCAGVAJuc830Gn59pshjmJ080gh2RQ7Qd9QaEajXdmbzMaZ/sV/jqA8ntPWiDhfE7xJhuSw==",
+ "enc": "k1"
 };
-{
-  const L = window.LESSON, v = document.getElementById('video');
-  v.innerHTML = L.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(L.youtube)}?rel=0" title="ভিডিও" allowfullscreen></iframe>`
-    : `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
-}
 </script>
 <script src="../../assets/en.js?v=2"></script>
 <script src="../../assets/i18n.js?v=1"></script>
-<script src="../../assets/quiz.js?v=5"></script>
+<script src="../../assets/lock.js?v=1"></script>
 </body>
 </html>
