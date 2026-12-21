@@ -1,5 +1,6 @@
 // English text for the language toggle: Bangla string -> English. Built by make_en.py.
 window.EN = {
+"জীম, হা আর খা": "Jeem, Ha and Kha",
 "পেন্সিল কোন হাতে ধরবো?": "Which hand do we hold the pencil in?",
 "কোনটা ঢেউয়ের মতো দাগ?": "Which one is a wavy line?",
 "কোনটা আঁকাবাঁকা দাগ?": "Which one is a zigzag line?",
