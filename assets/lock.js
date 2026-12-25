@@ -72,12 +72,12 @@
     $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   }
 
-  async function open(k) {
+  async function open(k, temp) {
     let key;
     try {
       key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
       L.questions = JSON.parse(new TextDecoder().decode(await decrypt(key, b64(L.qenc))));
-    } catch (e) { store.del(keyName); return false; }
+    } catch (e) { if (!temp) store.del(keyName); return false; }
     const lb = $('#lockbox'); if (lb) lb.remove();
     $('#go').style.display = ''; $('.note').style.display = '';
     videoPlayer(key);
@@ -115,7 +115,11 @@
     v.innerHTML = `<video src="${L.video}" controls playsinline preload="metadata" poster="poster.jpg"></video>`;
     loadQuiz();
   } else {
+    // While the office has opened all lessons (Settings tab in the order Sheet), the key comes without a code
+    // and is not kept on the phone, so closing again needs no change here.
+    const tryOpen = () => fetch(`${ENDPOINT}?open=${L.enc}`).then(r => r.json())
+      .then(j => (j.ok ? open(j.key, true) : false)).catch(() => false);
     const k = store.get(keyName);
-    (k ? open(k) : Promise.resolve(false)).then(ok => { if (!ok) showLock(); });
+    (k ? open(k) : Promise.resolve(false)).then(ok => ok || tryOpen()).then(ok => { if (!ok) showLock(); });
   }
 }
