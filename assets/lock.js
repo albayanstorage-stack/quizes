@@ -92,7 +92,7 @@
     v.querySelector('.vplay').onclick = async () => {
       const lab = v.querySelector('.pb span');
       try {
-        const r = await fetch(L.video);
+        const r = await fetch(L.video + '?v=' + (L.vv || 2), { cache: 'no-cache' });
         const total = +r.headers.get('content-length') || 0, rd = r.body && r.body.getReader();
         let buf;
         if (rd) {
